@@ -786,61 +786,18 @@ body.cover-locked #invitation-container {
   gap: 0;
 }
 
-/* Quranic Marriage Blessing */
-.couple-blessing-wrapper {
-  margin-bottom: 24px;
-  width: 100%;
-  max-width: 340px;
-  text-align: center;
-}
-
-.couple-quran-arabic {
-  font-family: var(--font-arabic);
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: var(--color-burgundy-deep);
-  direction: rtl;
-  text-align: center;
-  padding: 0 12px;
-  margin-bottom: 8px;
-  opacity: 0.95;
-}
-
-.quran-line {
-  display: block;
-}
-
-.couple-quran-surah {
-  font-family: var(--font-sans-tracked);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: var(--color-burgundy-muted);
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.couple-quran-trans {
-  font-family: var(--font-serif-body);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--color-burgundy-deep);
-  line-height: 1.4;
-  opacity: 0.9;
-}
-
 /* Couple Names */
 .couple-names-block {
-  margin: 14px 0 22px;
+  margin: 20px 0 26px;
   width: 100%;
 }
 
 .couple-name {
   font-family: var(--font-serif-display);
   font-style: italic;
-  font-size: 2.35rem;
+  font-size: 2.65rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.22;
   color: var(--color-burgundy-primary);
   letter-spacing: 0.02em;
 }

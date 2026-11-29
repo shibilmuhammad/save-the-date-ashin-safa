@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMusicPlayer();
   initOpeningCover();
   initOpeningTilt();
-  initTypewriterDua();
   initPetalAnimation();
   initScrollTransitions();
   initNavigation();
@@ -52,43 +51,6 @@ function initOpeningTilt() {
   cover.addEventListener('mouseenter', () => {
     card.style.transition = 'transform 0.1s ease-out';
   });
-}
-
-/* ==========================================================================
-   TYPEWRITER DUA ANIMATION
-   ========================================================================== */
-function initTypewriterDua() {
-  const el = document.getElementById('typewriter-dua');
-  const cursor = document.querySelector('.typewriter-cursor');
-  if (!el) return;
-
-  const secondHalf = "وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ";
-  
-  let segments = [];
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('ar', { granularity: 'grapheme' });
-    segments = Array.from(segmenter.segment(secondHalf), s => s.segment);
-  } else {
-    segments = [...secondHalf];
-  }
-
-  let index = 0;
-  setTimeout(() => {
-    function typeNext() {
-      if (index < segments.length) {
-        el.textContent += segments[index];
-        index++;
-        // Natural typing rhythm: 55ms - 85ms
-        const delay = Math.random() * 30 + 55;
-        setTimeout(typeNext, delay);
-      } else {
-        if (cursor) {
-          cursor.classList.add('finished');
-        }
-      }
-    }
-    typeNext();
-  }, 500);
 }
 
 /* ==========================================================================
