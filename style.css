@@ -1076,6 +1076,440 @@ body.cover-locked #invitation-container {
 }
 
 /* ==========================================================================
+   SECTION 4: RSVP & GUEST WISHES
+   ========================================================================== */
+.section-rsvp {
+  background: url('images/floral_stationery_bg.jpg') center top / cover no-repeat;
+  padding-top: 75px;
+  padding-bottom: 70px;
+}
+
+.rsvp-top-ornament {
+  margin-bottom: 6px;
+  color: var(--color-burgundy-accent);
+  opacity: 0.85;
+}
+
+.rsvp-heading {
+  font-family: 'Italiana', var(--font-serif-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--color-burgundy-deep);
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+.rsvp-subtext {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-burgundy-muted);
+  max-width: 340px;
+  margin: 0 auto 18px;
+}
+
+/* RSVP Card Container */
+.rsvp-card {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(179, 142, 90, 0.35);
+  border-radius: 18px;
+  padding: 22px 18px;
+  box-shadow: 
+    0 10px 30px rgba(42, 8, 16, 0.07),
+    0 2px 6px rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+/* Attendance Options */
+.rsvp-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.rsvp-option-label {
+  cursor: pointer;
+  display: block;
+  user-select: none;
+}
+
+.rsvp-radio-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-option-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(62, 14, 25, 0.14);
+  border-radius: 12px;
+  background: rgba(250, 247, 242, 0.7);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rsvp-option-card:hover {
+  border-color: rgba(107, 29, 47, 0.35);
+  background: rgba(250, 247, 242, 0.95);
+}
+
+.rsvp-radio-input:checked + .rsvp-option-card {
+  border-color: var(--color-burgundy-primary);
+  background: rgba(107, 29, 47, 0.05);
+  box-shadow: 
+    0 0 0 1px var(--color-burgundy-primary),
+    0 4px 12px rgba(107, 29, 47, 0.08);
+}
+
+.rsvp-option-icon-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(62, 14, 25, 0.08);
+  color: var(--color-burgundy-muted);
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.rsvp-radio-input:checked + .rsvp-option-card .rsvp-option-icon-wrapper {
+  background: var(--color-burgundy-primary);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.rsvp-option-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.rsvp-option-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.rsvp-option-title {
+  font-family: var(--font-serif-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-burgundy-deep);
+  line-height: 1.25;
+}
+
+.rsvp-option-desc {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--color-burgundy-muted);
+  margin-top: 2px;
+}
+
+/* Form Fields */
+.rsvp-field-group {
+  margin-bottom: 14px;
+}
+
+.rsvp-label {
+  display: block;
+  font-family: var(--font-sans-tracked);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-burgundy-deep);
+  margin-bottom: 5px;
+}
+
+.required-star {
+  color: #C0392B;
+}
+
+.optional-tag {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.7;
+  font-size: 0.72rem;
+}
+
+.rsvp-input-wrapper,
+.rsvp-textarea-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.rsvp-input,
+.rsvp-textarea {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(62, 14, 25, 0.16);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-sans-clean);
+  font-size: 0.95rem;
+  color: var(--color-burgundy-deep);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.rsvp-textarea {
+  resize: vertical;
+  min-height: 75px;
+  line-height: 1.5;
+}
+
+.rsvp-input:focus,
+.rsvp-textarea:focus {
+  border-color: var(--color-gold-accent);
+  box-shadow: 0 0 0 3px rgba(179, 142, 90, 0.2);
+}
+
+.rsvp-field-error {
+  font-family: var(--font-sans-clean);
+  font-size: 0.75rem;
+  color: #C0392B;
+  margin-top: 4px;
+  display: none;
+}
+
+.rsvp-field-error.is-visible {
+  display: block;
+}
+
+/* Guest Counter Control */
+.guest-count-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+
+.counter-hint {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--color-burgundy-muted);
+}
+
+.guest-counter {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(62, 14, 25, 0.18);
+  border-radius: 9999px;
+  background: #fff;
+  padding: 3px 6px;
+  gap: 8px;
+}
+
+.counter-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(62, 14, 25, 0.06);
+  color: var(--color-burgundy-deep);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.counter-btn:hover:not(:disabled) {
+  background: var(--color-burgundy-primary);
+  color: #fff;
+}
+
+.counter-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.counter-display {
+  width: 38px;
+  text-align: center;
+  border: none;
+  font-family: var(--font-sans-clean);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-burgundy-deep);
+  background: transparent;
+  pointer-events: none;
+  padding: 0;
+}
+
+/* Submit Action Button */
+.rsvp-actions {
+  margin-top: 18px;
+}
+
+.btn-rsvp-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #7A2236 0%, #521321 100%);
+  color: #FAF7F2;
+  border: 1px solid rgba(223, 202, 155, 0.35);
+  border-radius: 9999px;
+  padding: 13px 24px;
+  font-family: var(--font-sans-tracked);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(62, 14, 25, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.btn-rsvp-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(62, 14, 25, 0.32);
+  background: linear-gradient(135deg, #8E2B42 0%, #601728 100%);
+}
+
+.btn-rsvp-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-rsvp-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.btn-submit-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.75s infinite linear;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-rsvp-submit.is-loading .btn-submit-spinner {
+  display: inline-block;
+}
+
+.btn-rsvp-submit.is-loading .btn-submit-text {
+  opacity: 0.85;
+}
+
+.rsvp-form-feedback {
+  font-family: var(--font-sans-clean);
+  font-size: 0.84rem;
+  margin-top: 10px;
+  text-align: center;
+  display: none;
+}
+
+.rsvp-form-feedback.is-error {
+  display: block;
+  color: #C0392B;
+}
+
+/* Success Card */
+.rsvp-success-card {
+  text-align: center;
+  padding: 24px 14px 16px;
+  animation: rsvpFadeIn 0.5s ease-out;
+}
+
+@keyframes rsvpFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.success-icon-wrapper {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(107, 29, 47, 0.08);
+  color: var(--color-burgundy-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.success-heart-icon {
+  width: 30px;
+  height: 30px;
+  animation: heartPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+.success-title {
+  font-family: 'Italiana', var(--font-serif-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-burgundy-deep);
+  margin-bottom: 8px;
+}
+
+.success-message {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-burgundy-primary);
+  max-width: 320px;
+  margin: 0 auto 16px;
+}
+
+.success-divider {
+  font-size: 0.85rem;
+  color: var(--color-gold-accent);
+  margin: 12px 0 16px;
+}
+
+.btn-rsvp-secondary {
+  background: transparent;
+  border: 1px solid rgba(62, 14, 25, 0.22);
+  color: var(--color-burgundy-deep);
+  padding: 8px 20px;
+  border-radius: 9999px;
+  font-family: var(--font-sans-tracked);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-rsvp-secondary:hover {
+  background: rgba(62, 14, 25, 0.06);
+  border-color: var(--color-burgundy-primary);
+  color: var(--color-burgundy-primary);
+}
+
+/* ==========================================================================
    FLOATING MUSIC PLAYER CONTROL
    ========================================================================== */
 .music-control-wrapper {
@@ -1274,6 +1708,15 @@ body.cover-locked #invitation-container {
     font-size: 0.68rem;
   }
 
+  .rsvp-heading {
+    font-size: 1.55rem;
+  }
+
+  .rsvp-card {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
   .music-control-wrapper {
     bottom: 16px;
     right: 14px;
@@ -1314,6 +1757,16 @@ body.cover-locked #invitation-container {
   }
   .location-card-content {
     justify-content: center;
+  }
+  .rsvp-heading {
+    font-size: 1.35rem;
+  }
+  .rsvp-option-card {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+  .rsvp-option-title {
+    font-size: 0.95rem;
   }
 }
 

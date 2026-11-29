@@ -1,0 +1,57 @@
+const { saveRSVP, WEDDING_SLUG } = require('./_storage');
+
+module.exports = async (req, res) => {
+  // CORS Headers
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method Not Allowed' });
+  }
+
+  try {
+    const body = req.body || {};
+    const name = (body.name || '').trim();
+    const phone = (body.phone || '').trim();
+    const attendance = body.attendance === 'blessings' ? 'blessings' : 'attending';
+    const guestCount = attendance === 'attending' ? Math.max(1, Math.min(10, parseInt(body.guestCount, 10) || 1)) : 0;
+    const wishes = (body.wishes || '').trim();
+
+    if (!name || name.length < 2) {
+      return res.status(400).json({
+        success: false,
+        error: 'Please provide your full name (at least 2 characters).'
+      });
+    }
+
+    const result = await saveRSVP({
+      name,
+      phone,
+      attendance,
+      guestCount,
+      wishes,
+      timestamp: body.timestamp || new Date().toISOString()
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: attendance === 'attending' 
+        ? "Wonderful! We can't wait to celebrate with you." 
+        : "Thank you for your love and blessings. They'll mean so much to the couples.",
+      storage: result.storedIn,
+      weddingSlug: WEDDING_SLUG
+    });
+
+  } catch (error) {
+    console.error('RSVP submission error:', error);
+    return res.status(500).json({
+      success: false,
+      error: 'An unexpected error occurred while saving your RSVP. Please try again.'
+    });
+  }
+};

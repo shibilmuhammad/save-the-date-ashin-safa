@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSVP Guestbook | Dr Ashin &amp; Dr Alsafa</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Italiana&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --burgundy-deep: #3E0E19;
+      --burgundy-primary: #6B1D2F;
+      --gold: #B38E5A;
+      --gold-light: #F4EEDB;
+      --text: #282B30;
+      --muted: #7A6F6D;
+      --border: rgba(62, 14, 25, 0.12);
+      --font-serif: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      font-family: var(--font-sans);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-logo {
+      width: 70px;
+      height: auto;
+      margin-bottom: 12px;
+    }
+    .header-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--burgundy-deep);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .header-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--burgundy-primary);
+      margin-top: 4px;
+    }
+
+    /* Auth Gate Modal */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 43, 48, 0.65);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .auth-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 36px 28px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .auth-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--burgundy-deep);
+      margin-bottom: 8px;
+    }
+    .auth-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      text-align: center;
+      letter-spacing: 0.15em;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    .auth-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(179, 142, 90, 0.2);
+    }
+    .auth-btn {
+      width: 100%;
+      background: var(--burgundy-primary);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .auth-btn:hover {
+      background: var(--burgundy-deep);
+    }
+    .auth-error {
+      color: #C0392B;
+      font-size: 0.82rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(62, 14, 25, 0.04);
+    }
+    .kpi-card.highlight {
+      border-color: rgba(179, 142, 90, 0.5);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--gold-light) 100%);
+    }
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--burgundy-deep);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 9999px;
+      background: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+    .filters-wrapper {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--burgundy-primary);
+      border-color: var(--burgundy-primary);
+      color: #fff;
+    }
+    .btn-export {
+      background: #2E7D32;
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 9px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-export:hover {
+      background: #1B5E20;
+      transform: translateY(-1px);
+    }
+
+    /* Table / Card view */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(62, 14, 25, 0.05);
+    }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: rgba(250, 247, 242, 0.9);
+      padding: 14px 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--burgundy-deep);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(62, 14, 25, 0.06);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: rgba(250, 247, 242, 0.5);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-attending {
+      background: #E8F5E9;
+      color: #2E7D32;
+      border: 1px solid #A5D6A7;
+    }
+    .badge-blessings {
+      background: #FCE4EC;
+      color: #C2185B;
+      border: 1px solid #F8BBD0;
+    }
+
+    .guest-name {
+      font-weight: 600;
+      color: var(--burgundy-deep);
+      font-size: 0.95rem;
+    }
+    .guest-phone {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+    .guest-phone a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .guest-phone a:hover {
+      text-decoration: underline;
+    }
+    .wishes-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--burgundy-primary);
+      max-width: 320px;
+    }
+    .timestamp-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--burgundy-deep);
+      margin-bottom: 6px;
+    }
+
+    .source-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .header-title { font-size: 1.75rem; }
+      th, td { padding: 12px 10px; font-size: 0.82rem; }
+      .kpi-value { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Auth Gate Overlay -->
+  <div class="auth-overlay" id="auth-overlay">
+    <div class="auth-card">
+      <h2 class="auth-title">Private RSVP Access</h2>
+      <p class="auth-desc">Enter the couple's private passcode to view responses and download guest lists.</p>
+      <form id="auth-form">
+        <input type="password" id="auth-pin-input" class="auth-input" placeholder="Enter Passcode" required autocomplete="current-password" autofocus>
+        <button type="submit" class="auth-btn">Unlock Dashboard</button>
+        <p class="auth-error" id="auth-error">Incorrect passcode. Please try again.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="container" id="dashboard-container" style="display: none;">
+    
+    <!-- Header -->
+    <header class="header">
+      <img src="images/al_aman_logo_burgundy_gold.png" alt="AL-AMAN" class="header-logo" onerror="this.src='images/al_aman_logo.png'">
+      <h1 class="header-title">RSVP &amp; Guestbook</h1>
+      <p class="header-subtitle">Wedding Celebration of Dr Ashin &amp; Dr Alsafa • Sunday, 24 January 2027</p>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-label">Total Notes Received</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-value" id="kpi-guests">0</div>
+        <div class="kpi-label">Total Confirmed Guests</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-parties">0</div>
+        <div class="kpi-label">Attending Parties</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-blessings">0</div>
+        <div class="kpi-label">Sending Love &amp; Blessings</div>
+      </div>
+    </section>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <input type="text" id="search-input" class="search-input" placeholder="Search by name, phone, or wishes...">
+      <div class="filters-wrapper">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="attending">Attending</button>
+        <button type="button" class="filter-btn" data-filter="blessings">Blessings Only</button>
+        <button type="button" id="btn-export-csv" class="btn-export">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="table-card">
+      <div class="table-responsive">
+        <table id="rsvps-table">
+          <thead>
+            <tr>
+              <th>Guest Details</th>
+              <th>Status</th>
+              <th>Guests</th>
+              <th>Personal Wishes &amp; Blessings</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="rsvps-tbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <h3 class="empty-state-title">No Responses Yet</h3>
+        <p>As family and friends submit their RSVP notes, they will appear here in real-time.</p>
+      </div>
+    </div>
+
+    <p class="source-tag" id="source-tag"></p>
+
+  </div>
+
+  <script>
+    let allRSVPs = [];
+    let currentFilter = 'all';
+    let adminToken = '';
+
+    const authOverlay = document.getElementById('auth-overlay');
+    const authForm = document.getElementById('auth-form');
+    const authPinInput = document.getElementById('auth-pin-input');
+    const authError = document.getElementById('auth-error');
+    const dashboardContainer = document.getElementById('dashboard-container');
+    const rsvpsTbody = document.getElementById('rsvps-tbody');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const btnExport = document.getElementById('btn-export-csv');
+
+    // Auto-check stored token
+    const storedPin = sessionStorage.getItem('ashin_safa_admin_pin');
+    if (storedPin) {
+      adminToken = storedPin;
+      loadDashboard();
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.style.display = 'none';
+      adminToken = authPinInput.value.trim();
+      await loadDashboard();
+    });
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch(`/api/rsvps`, {
+          headers: {
+            'x-admin-pin': adminToken,
+            'Accept': 'application/json'
+          }
+        });
+
+        if (res.status === 401) {
+          authError.style.display = 'block';
+          sessionStorage.removeItem('ashin_safa_admin_pin');
+          return;
+        }
+
+        const data = await res.json();
+        if (!data.success) {
+          authError.textContent = data.error || 'Failed to authenticate.';
+          authError.style.display = 'block';
+          return;
+        }
+
+        sessionStorage.setItem('ashin_safa_admin_pin', adminToken);
+        authOverlay.style.display = 'none';
+        dashboardContainer.style.display = 'block';
+
+        allRSVPs = data.rsvps || [];
+        updateKPIs(data.summary);
+        renderTable();
+
+        const srcTag = document.getElementById('source-tag');
+        if (srcTag) {
+          srcTag.textContent = data.dataSource === 'supabase'
+            ? 'Connected to Supabase Database'
+            : 'Running on Local Persistent Store (Configure SUPABASE_URL to connect Supabase)';
+        }
+
+      } catch (err) {
+        console.error('Fetch error:', err);
+        authError.textContent = 'Network error contacting serverless API.';
+        authError.style.display = 'block';
+      }
+    }
+
+    function updateKPIs(summary) {
+      document.getElementById('kpi-total').textContent = summary.totalResponses || 0;
+      document.getElementById('kpi-guests').textContent = summary.totalConfirmedGuests || 0;
+      document.getElementById('kpi-parties').textContent = summary.attendingParties || 0;
+      document.getElementById('kpi-blessings').textContent = summary.blessingsOnly || 0;
+    }
+
+    function renderTable() {
+      const query = (searchInput.value || '').toLowerCase().trim();
+      
+      const filtered = allRSVPs.filter(r => {
+        const matchesFilter = currentFilter === 'all' || r.attendance === currentFilter;
+        const matchesQuery = !query || 
+          (r.name && r.name.toLowerCase().includes(query)) ||
+          (r.phone && r.phone.toLowerCase().includes(query)) ||
+          (r.wishes && r.wishes.toLowerCase().includes(query));
+        return matchesFilter && matchesQuery;
+      });
+
+      rsvpsTbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+
+      filtered.forEach(item => {
+        const tr = document.createElement('tr');
+        
+        const isAttending = item.attendance === 'attending';
+        const badgeClass = isAttending ? 'badge-attending' : 'badge-blessings';
+        const badgeText = isAttending ? "I'll Be There!" : "Sending Blessings";
+        const guests = isAttending ? (item.guest_count || 1) : '—';
+        
+        const dateStr = item.created_at ? new Date(item.created_at).toLocaleDateString('en-US', {
+          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+        }) : '';
+
+        const phoneHtml = item.phone ? `
+          <span class="guest-phone">
+            📞 <a href="tel:${item.phone}">${escapeHtml(item.phone)}</a>
+            &nbsp;•&nbsp;
+            <a href="https://wa.me/${item.phone.replace(/[^0-9]/g, '')}" target="_blank" rel="noopener">WhatsApp</a>
+          </span>
+        ` : '';
+
+        tr.innerHTML = `
+          <td>
+            <span class="guest-name">${escapeHtml(item.name || 'Anonymous Guest')}</span>
+            ${phoneHtml}
+          </td>
+          <td>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </td>
+          <td style="font-weight: 600; text-align: center;">${guests}</td>
+          <td>
+            <div class="wishes-text">${escapeHtml(item.wishes || '—')}</div>
+          </td>
+          <td>
+            <span class="timestamp-text">${dateStr}</span>
+          </td>
+        `;
+        rsvpsTbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    searchInput.addEventListener('input', renderTable);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+
+    btnExport.addEventListener('click', () => {
+      window.location.href = `/api/export-rsvps?pin=${encodeURIComponent(adminToken)}`;
+    });
+  </script>
+</body>
+</html>

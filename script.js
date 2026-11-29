@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollTransitions();
   initNavigation();
   initCalendarAction();
+  initRSVPForm();
 });
 
 /* ==========================================================================
@@ -540,6 +541,23 @@ function initNavigation() {
       }
     });
   }
+
+  const detailsScrollBtn = document.getElementById('scroll-indicator-details');
+  const rsvpSection = document.getElementById('rsvp-section');
+
+  if (detailsScrollBtn && rsvpSection) {
+    detailsScrollBtn.addEventListener('click', () => {
+      triggerPetalShower(24);
+      rsvpSection.scrollIntoView({ behavior: 'smooth' });
+    });
+    detailsScrollBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerPetalShower(24);
+        rsvpSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 }
 
 /* ==========================================================================
@@ -594,4 +612,210 @@ function initCalendarAction() {
       }, 2500);
     }
   });
+}
+
+/* ==========================================================================
+   7. INTERACTIVE RSVP & GUEST WISHES EXPERIENCE
+   ========================================================================== */
+function initRSVPForm() {
+  const form = document.getElementById('rsvp-form');
+  const successCard = document.getElementById('rsvp-success-card');
+  const dynamicMessage = document.getElementById('success-dynamic-message');
+  const resetBtn = document.getElementById('rsvp-reset-btn');
+  const guestCountWrapper = document.getElementById('guest-count-wrapper');
+  const guestCountInput = document.getElementById('guest-count');
+  const counterDecrement = document.getElementById('counter-decrement');
+  const counterIncrement = document.getElementById('counter-increment');
+  const submitBtn = document.getElementById('rsvp-submit-btn');
+  const feedbackEl = document.getElementById('rsvp-form-feedback');
+  const nameInput = document.getElementById('rsvp-name');
+  const nameError = document.getElementById('name-error');
+  const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+
+  if (!form) return;
+
+  // 1. Toggle Guest Count Field depending on Attendance Selection
+  function updateAttendanceView() {
+    const selected = document.querySelector('input[name="attendance"]:checked');
+    if (!selected) return;
+
+    if (selected.value === 'attending') {
+      guestCountWrapper.style.display = 'block';
+    } else {
+      guestCountWrapper.style.display = 'none';
+    }
+  }
+
+  attendanceRadios.forEach(radio => {
+    radio.addEventListener('change', updateAttendanceView);
+  });
+  updateAttendanceView();
+
+  // 2. Guest Count Counter (+/-)
+  let currentGuestCount = 1;
+  const MIN_GUESTS = 1;
+  const MAX_GUESTS = 10;
+
+  function updateCounterButtons() {
+    if (counterDecrement) counterDecrement.disabled = currentGuestCount <= MIN_GUESTS;
+    if (counterIncrement) counterIncrement.disabled = currentGuestCount >= MAX_GUESTS;
+    if (guestCountInput) guestCountInput.value = currentGuestCount;
+  }
+
+  if (counterDecrement) {
+    counterDecrement.addEventListener('click', () => {
+      if (currentGuestCount > MIN_GUESTS) {
+        currentGuestCount--;
+        updateCounterButtons();
+      }
+    });
+  }
+
+  if (counterIncrement) {
+    counterIncrement.addEventListener('click', () => {
+      if (currentGuestCount < MAX_GUESTS) {
+        currentGuestCount++;
+        updateCounterButtons();
+      }
+    });
+  }
+  updateCounterButtons();
+
+  // 3. Clear name error on input
+  if (nameInput) {
+    nameInput.addEventListener('input', () => {
+      if (nameError) {
+        nameError.classList.remove('is-visible');
+        nameError.textContent = '';
+      }
+      nameInput.style.borderColor = '';
+    });
+  }
+
+  // 4. Form Submission
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (feedbackEl) {
+      feedbackEl.classList.remove('is-error');
+      feedbackEl.style.display = 'none';
+      feedbackEl.textContent = '';
+    }
+
+    const guestName = (nameInput?.value || '').trim();
+    if (!guestName) {
+      if (nameError) {
+        nameError.textContent = 'Please enter your name so the couples know who this is from.';
+        nameError.classList.add('is-visible');
+      }
+      nameInput?.focus();
+      return;
+    }
+
+    const selectedAttendance = document.querySelector('input[name="attendance"]:checked')?.value || 'attending';
+    const guestPhone = (document.getElementById('rsvp-phone')?.value || '').trim();
+    const guestWishes = (document.getElementById('rsvp-wishes')?.value || '').trim();
+    const guests = selectedAttendance === 'attending' ? currentGuestCount : 0;
+
+    const payload = {
+      weddingSlug: 'ashin-safa',
+      name: guestName,
+      phone: guestPhone,
+      attendance: selectedAttendance,
+      guestCount: guests,
+      wishes: guestWishes,
+      timestamp: new Date().toISOString()
+    };
+
+    // Loading State
+    submitBtn.classList.add('is-loading');
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok && !result.success) {
+        throw new Error(result.error || 'Unable to save your RSVP right now.');
+      }
+
+      // Success Display
+      showSuccessState(selectedAttendance, guestName);
+      try {
+        localStorage.setItem('ashin_safa_rsvp_submitted', JSON.stringify({
+          name: guestName,
+          attendance: selectedAttendance,
+          timestamp: payload.timestamp
+        }));
+      } catch (err) {}
+
+    } catch (err) {
+      console.warn('Backend endpoint unreachable, saving to client cache:', err);
+      // Fallback: save to client storage so the user experience is never blocked
+      try {
+        const offlineQueue = JSON.parse(localStorage.getItem('ashin_safa_rsvp_offline') || '[]');
+        offlineQueue.push(payload);
+        localStorage.setItem('ashin_safa_rsvp_offline', JSON.stringify(offlineQueue));
+        localStorage.setItem('ashin_safa_rsvp_submitted', JSON.stringify({
+          name: guestName,
+          attendance: selectedAttendance,
+          timestamp: payload.timestamp
+        }));
+        showSuccessState(selectedAttendance, guestName);
+      } catch (e) {
+        if (feedbackEl) {
+          feedbackEl.textContent = 'There was a temporary issue saving your response. Please try again.';
+          feedbackEl.classList.add('is-error');
+          feedbackEl.style.display = 'block';
+        }
+      }
+    } finally {
+      submitBtn.classList.remove('is-loading');
+      submitBtn.disabled = false;
+    }
+  });
+
+  function showSuccessState(attendance, name) {
+    if (dynamicMessage) {
+      if (attendance === 'attending') {
+        dynamicMessage.textContent = 'Wonderful! We can’t wait to celebrate with you.';
+      } else {
+        dynamicMessage.textContent = 'Thank you for your love and blessings. They’ll mean so much to the couples.';
+      }
+    }
+    form.style.display = 'none';
+    if (successCard) {
+      successCard.style.display = 'block';
+    }
+    // Celebrate with petals flurry
+    if (typeof triggerPetalShower === 'function') {
+      triggerPetalShower(36);
+    }
+    // Scroll into view gently
+    successCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // 5. Send Another Note handler
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      currentGuestCount = 1;
+      updateCounterButtons();
+      updateAttendanceView();
+      if (nameError) {
+        nameError.classList.remove('is-visible');
+        nameError.textContent = '';
+      }
+      if (successCard) successCard.style.display = 'none';
+      form.style.display = 'block';
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
 }
