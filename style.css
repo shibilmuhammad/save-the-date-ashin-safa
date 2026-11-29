@@ -674,41 +674,20 @@ body.cover-locked #invitation-container {
   padding-bottom: 80px;
 }
 
-/* Bismillah SVG Container */
-.bismillah-container {
-  width: 100%;
-  max-width: 270px;
-  margin: 0 auto 14px;
-  color: var(--color-burgundy-primary);
+/* Blessing of Almighty Container */
+.blessing-container {
+  margin: 0 auto 16px;
+  text-align: center;
 }
 
-.bismillah-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 2px 5px rgba(62, 14, 25, 0.08));
-}
-
-/* Bismillah Translation */
-.bismillah-translation {
-  margin-bottom: 20px;
-}
-
-.translation-line-1 {
-  font-family: var(--font-serif-display);
-  font-size: 1.05rem;
+.blessing-text {
+  font-family: 'Italiana', var(--font-serif-display);
+  font-size: 1.25rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--color-burgundy-deep);
-  letter-spacing: 0.02em;
-  margin-bottom: 3px;
-}
-
-.translation-line-2 {
-  font-family: var(--font-serif-display);
-  font-size: 1.0rem;
-  font-weight: 600;
-  color: var(--color-burgundy-deep);
-  letter-spacing: 0.02em;
+  line-height: 1.4;
 }
 
 /* Floral Flourish Divider */
@@ -744,11 +723,12 @@ body.cover-locked #invitation-container {
 .invitation-text {
   font-family: var(--font-serif-body);
   font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.8;
+  font-size: 1.25rem;
+  line-height: 1.75;
   color: var(--color-burgundy-deep);
-  padding: 0 10px;
-  margin: 10px 0 28px;
+  padding: 0 14px;
+  max-width: 370px;
+  margin: 12px auto 30px;
   font-weight: 400;
 }
 
@@ -1301,14 +1281,19 @@ body.cover-locked #invitation-container {
     padding: 60px 20px 42px;
   }
 
+  .blessing-text {
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+  }
+
   .invitation-heading {
     font-size: 1.65rem;
   }
 
   .invitation-text {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    margin: 8px 0 24px;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    margin: 10px auto 26px;
   }
 
   .event-date {
