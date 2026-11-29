@@ -275,12 +275,12 @@ body.cover-locked #invitation-container {
   }
 }
 
-/* Names: ASHIN   ALSAFA — Staggered Expanding Reveal */
+/* Names: ASHIN & ALSAFA — Italian Wedding Luxury Typography */
 .opening-names {
-  font-family: var(--font-sans-tracked);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0.34em;
+  font-family: 'Italiana', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.54rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
   color: var(--color-slate-text);
   text-transform: uppercase;
   margin-bottom: 12px;
@@ -309,7 +309,7 @@ body.cover-locked #invitation-container {
   100% {
     opacity: 1;
     transform: translateY(0);
-    letter-spacing: 0.34em;
+    letter-spacing: 0.28em;
     filter: blur(0);
   }
 }
@@ -362,16 +362,16 @@ body.cover-locked #invitation-container {
   }
 }
 
-/* Date: 24.01.2027 */
+/* Date: 24.01.2027 (Thick & Prominent) */
 .opening-date {
-  font-family: var(--font-sans-tracked);
-  font-size: 0.84rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  color: var(--color-slate-muted);
-  margin-bottom: 22px;
-  opacity: 0.9;
-  animation: dateEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards;
+  font-family: var(--font-sans-clean);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: var(--color-burgundy-deep);
+  margin-bottom: 20px;
+  opacity: 1;
+  animation: dateEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s backwards;
 }
 
 @keyframes dateEntrance {
@@ -380,24 +380,45 @@ body.cover-locked #invitation-container {
     transform: translateY(8px);
   }
   100% {
-    opacity: 0.9;
+    opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Sacred Marriage Dua (Typewriter) */
-.opening-dua-wrapper {
+/* Venue Badge on Opening Screen (Replacing Arabic Dua) */
+.opening-venue-badge {
   margin: 0 auto;
   min-height: 2.8rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 340px;
-  animation: duaEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.1s backwards;
+  max-width: 360px;
+  animation: venueBadgeEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1s backwards;
 }
 
-@keyframes duaEntrance {
+.opening-venue-name {
+  font-family: 'Italiana', var(--font-serif-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-burgundy-deep);
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.opening-venue-sub {
+  font-family: var(--font-sans-tracked);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-burgundy-muted);
+}
+
+@keyframes venueBadgeEntrance {
   0% {
     opacity: 0;
     transform: translateY(10px);
@@ -1260,19 +1281,20 @@ body.cover-locked #invitation-container {
   }
 
   .opening-names {
-    font-size: 0.96rem;
-    letter-spacing: 0.28em;
-    margin-bottom: 8px;
+    font-size: 1.25rem;
+    letter-spacing: 0.22em;
+    margin-bottom: 10px;
   }
 
   .opening-date {
-    font-size: 0.8rem;
-    letter-spacing: 0.22em;
-    margin-bottom: 24px;
+    font-size: 1.05rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 18px;
   }
 
-  .opening-dua-text {
-    font-size: 0.98rem;
+  .opening-venue-name {
+    font-size: 1.02rem;
+    letter-spacing: 0.16em;
   }
 
   .invitation-section {
@@ -1330,8 +1352,16 @@ body.cover-locked #invitation-container {
     height: 130px;
   }
   .opening-names {
-    font-size: 0.78rem;
-    letter-spacing: 0.18em;
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+  }
+  .opening-date {
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+  }
+  .opening-venue-name {
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
   }
   .location-card {
     flex-direction: column;
