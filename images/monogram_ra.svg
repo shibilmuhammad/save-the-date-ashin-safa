@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="slateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#282B30"/>
+      <stop offset="50%" stop-color="#3A3E44"/>
+      <stop offset="100%" stop-color="#222528"/>
+    </linearGradient>
+    <filter id="monogramSoftShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#111315" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <g filter="url(#monogramSoftShadow)">
+    <!-- First Letter A -->
+    <text x="40" y="172" font-family="'Playfair Display', 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif" font-size="185" font-weight="400" fill="url(#slateGrad)" letter-spacing="-2px">A</text>
+    
+    <!-- Second Letter A closely kerned and slightly overlapping -->
+    <text x="134" y="172" font-family="'Playfair Display', 'Cormorant Garamond', 'Didot', 'Bodoni MT', Georgia, serif" font-size="185" font-weight="400" fill="url(#slateGrad)" letter-spacing="-2px">A</text>
+    
+    <!-- Swooping elegant intertwining serif curves connecting the two A letters -->
+    <path d="M52 135 C95 110 150 110 200 135 C222 146 238 142 248 132" stroke="url(#slateGrad)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M102 168 C136 186 172 184 204 170 C220 163 232 166 242 174" stroke="url(#slateGrad)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>
