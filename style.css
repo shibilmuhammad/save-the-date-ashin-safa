@@ -206,11 +206,11 @@ body.cover-locked #invitation-container {
   margin-top: -20px;
 }
 
-/* Monogram — Bigger, Centered & Animated Entrance with Subtle Breathing */
+/* Monogram — Circular Floral AA Emblem */
 .opening-monogram-wrapper {
-  width: 250px;
-  height: 190px;
-  margin: 0 auto 20px;
+  width: 240px;
+  height: 220px;
+  margin: 0 auto 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1275,9 +1275,9 @@ body.cover-locked #invitation-container {
   }
 
   .opening-monogram-wrapper {
-    width: 235px;
-    height: 180px;
-    margin: 0 auto 26px;
+    width: 210px;
+    height: 195px;
+    margin: 0 auto 18px;
   }
 
   .opening-names {
@@ -1348,8 +1348,8 @@ body.cover-locked #invitation-container {
   }
 
   .opening-monogram-wrapper {
-    width: 160px;
-    height: 130px;
+    width: 170px;
+    height: 155px;
   }
   .opening-names {
     font-size: 1.05rem;
