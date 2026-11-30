@@ -276,10 +276,10 @@ body.cover-locked #invitation-container {
   }
 }
 
-/* Names: Ashin & Alsafa — Chic Modern Signature Handwriting */
+/* Names: Ashin & Alsafa — Romantic Pinyon Script Calligraphy */
 .opening-names {
-  font-family: 'Ephesis', 'Birthstone Bounce', 'Style Script', cursive;
-  font-size: 3.35rem;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 3.45rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--color-burgundy-deep);
@@ -300,9 +300,9 @@ body.cover-locked #invitation-container {
 }
 
 .opening-names-amp {
-  font-family: 'Ephesis', 'Cormorant Garamond', serif;
+  font-family: 'Pinyon Script', 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 2.25rem;
+  font-size: 2.35rem;
   font-weight: 400;
   color: var(--color-gold-accent);
   opacity: 0.95;
@@ -407,7 +407,7 @@ body.cover-locked #invitation-container {
 }
 
 .opening-venue-name {
-  font-family: var(--font-serif-luxury);
+  font-family: 'Cinzel', serif;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -805,14 +805,14 @@ body.cover-locked #invitation-container {
 }
 
 .couple-name {
-  font-family: var(--font-serif-luxury);
+  font-family: 'Pinyon Script', cursive;
   font-style: normal;
-  font-size: 2.35rem;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1.18;
   color: var(--color-burgundy-primary);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 /* Gold Ampersand Divider */
@@ -832,10 +832,10 @@ body.cover-locked #invitation-container {
 }
 
 .couple-ampersand {
-  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-family: 'Pinyon Script', 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 1.85rem;
-  font-weight: 500;
+  font-size: 2.25rem;
+  font-weight: 400;
   color: var(--color-gold-accent);
   padding: 0 12px;
   line-height: 1;
@@ -934,7 +934,7 @@ body.cover-locked #invitation-container {
 }
 
 .venue-name {
-  font-family: var(--font-serif-luxury);
+  font-family: 'Cinzel', serif;
   font-size: clamp(0.96rem, 2.6vw, 1.12rem);
   font-style: normal;
   font-weight: 700;
@@ -1643,13 +1643,13 @@ body.cover-locked #invitation-container {
   }
 
   .opening-names {
-    font-size: 2.75rem;
+    font-size: 2.85rem;
     letter-spacing: 0.02em;
     gap: 12px;
     margin-bottom: 8px;
   }
   .opening-names-amp {
-    font-size: 1.85rem;
+    font-size: 1.95rem;
   }
 
   .opening-date {
@@ -1665,8 +1665,8 @@ body.cover-locked #invitation-container {
   }
 
   .couple-name {
-    font-size: 1.95rem;
-    letter-spacing: 0.1em;
+    font-size: 2.75rem;
+    letter-spacing: 0.02em;
   }
 
   .invitation-section {
@@ -1743,12 +1743,12 @@ body.cover-locked #invitation-container {
     height: 155px;
   }
   .opening-names {
-    font-size: 2.3rem;
+    font-size: 2.4rem;
     letter-spacing: 0.01em;
     gap: 10px;
   }
   .opening-names-amp {
-    font-size: 1.55rem;
+    font-size: 1.65rem;
   }
   .opening-date {
     font-size: 0.95rem;
@@ -1761,8 +1761,8 @@ body.cover-locked #invitation-container {
     white-space: normal;
   }
   .couple-name {
-    font-size: 1.65rem;
-    letter-spacing: 0.08em;
+    font-size: 2.35rem;
+    letter-spacing: 0.01em;
   }
   .venue-name {
     font-size: 0.92rem;
