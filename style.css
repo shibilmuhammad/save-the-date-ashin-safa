@@ -689,13 +689,14 @@ body.cover-locked #invitation-container {
 }
 
 .blessing-text {
-  font-family: 'Italiana', var(--font-serif-display);
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: 'Pinyon Script', 'Alex Brush', cursive;
+  font-size: 2.15rem;
+  font-weight: 500;
+  -webkit-text-stroke: 0.35px var(--color-burgundy-deep);
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--color-burgundy-deep);
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 /* Floral Flourish Divider */
@@ -1688,8 +1689,8 @@ body.cover-locked #invitation-container {
   }
 
   .blessing-text {
-    font-size: 1.18rem;
-    letter-spacing: 0.12em;
+    font-size: 1.8rem;
+    letter-spacing: 0.02em;
   }
 
   .invitation-heading {
@@ -1766,6 +1767,9 @@ body.cover-locked #invitation-container {
   .opening-venue-name {
     font-size: 0.92rem;
     letter-spacing: 0.14em;
+  }
+  .blessing-text {
+    font-size: 1.55rem;
   }
   .location-card {
     flex-direction: column;
