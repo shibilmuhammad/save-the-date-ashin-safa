@@ -1,4 +1,5 @@
 const { saveRSVP, WEDDING_SLUG } = require('./_storage');
+const { sendRsvpNotification } = require('./_email');
 
 module.exports = async (req, res) => {
   // CORS Headers
@@ -29,14 +30,24 @@ module.exports = async (req, res) => {
       });
     }
 
-    const result = await saveRSVP({
+    const rsvpPayload = {
       name,
       phone,
       attendance,
       guestCount,
       wishes,
       timestamp: body.timestamp || new Date().toISOString()
-    });
+    };
+
+    const result = await saveRSVP(rsvpPayload);
+
+    // Send real-time notification email to shibilmuhammad6578@gmail.com
+    let emailStatus = null;
+    try {
+      emailStatus = await sendRsvpNotification(rsvpPayload);
+    } catch (emailErr) {
+      console.warn('Notification email dispatch failed:', emailErr.message);
+    }
 
     return res.status(200).json({
       success: true,
@@ -44,7 +55,8 @@ module.exports = async (req, res) => {
         ? "Wonderful! We can't wait to celebrate with you." 
         : "Thank you for your love and blessings. They'll mean so much to the couples.",
       storage: result.storedIn,
-      weddingSlug: WEDDING_SLUG
+      weddingSlug: WEDDING_SLUG,
+      notified: emailStatus?.sent || false
     });
 
   } catch (error) {
