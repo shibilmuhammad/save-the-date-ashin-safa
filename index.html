@@ -316,7 +316,7 @@
 
           <!-- Section Heading -->
           <h2 class="rsvp-heading">A Little Note for the Couples</h2>
-          <p class="rsvp-subtext">Your presence would mean the world to us. Kindly let us know how you'll be joining our celebration.</p>
+          <p class="rsvp-subtext">Kindly let us know how you'll be joining our celebration.</p>
 
           <!-- RSVP Form Card Container -->
           <div class="rsvp-card">
@@ -324,7 +324,7 @@
             <!-- Active Form State -->
             <form id="rsvp-form" class="rsvp-form" novalidate>
               
-              <!-- Attendance Options -->
+              <!-- Attendance Options (Segmented Choice) -->
               <div class="rsvp-options-group" role="radiogroup" aria-label="Will you be attending?">
                 
                 <!-- Option 1: I'll Be There! -->
@@ -332,13 +332,13 @@
                   <input type="radio" name="attendance" id="rsvp-attending" value="attending" checked class="rsvp-radio-input">
                   <div class="rsvp-option-card">
                     <div class="rsvp-option-icon-wrapper" aria-hidden="true">
-                      <svg class="rsvp-option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <svg class="rsvp-option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
                     </div>
                     <div class="rsvp-option-details">
                       <span class="rsvp-option-title">I'll Be There!</span>
-                      <span class="rsvp-option-desc">Can't wait to celebrate with you.</span>
+                      <span class="rsvp-option-desc">Celebrating in person</span>
                     </div>
                   </div>
                 </label>
@@ -348,45 +348,48 @@
                   <input type="radio" name="attendance" id="rsvp-blessings" value="blessings" class="rsvp-radio-input">
                   <div class="rsvp-option-card">
                     <div class="rsvp-option-icon-wrapper" aria-hidden="true">
-                      <svg class="rsvp-option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                      <svg class="rsvp-option-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                       </svg>
                     </div>
                     <div class="rsvp-option-details">
-                      <span class="rsvp-option-title">Sending My Love &amp; Blessings</span>
-                      <span class="rsvp-option-desc">I'll be celebrating you from afar.</span>
+                      <span class="rsvp-option-title">Send Blessings</span>
+                      <span class="rsvp-option-desc">Celebrating from afar</span>
                     </div>
                   </div>
                 </label>
               </div>
 
-              <!-- Guest Full Name Field -->
-              <div class="rsvp-field-group">
-                <label for="rsvp-name" class="rsvp-label">Your Full Name <span class="required-star">*</span></label>
-                <div class="rsvp-input-wrapper">
-                  <input type="text" id="rsvp-name" name="guestName" class="rsvp-input" placeholder="e.g. Dr. Salman &amp; Family" required autocomplete="name">
+              <!-- Guest Name and Phone Row -->
+              <div class="rsvp-row">
+                <div class="rsvp-field-group">
+                  <label for="rsvp-name" class="rsvp-label">Your Name <span class="required-star">*</span></label>
+                  <div class="rsvp-input-wrapper">
+                    <input type="text" id="rsvp-name" name="guestName" class="rsvp-input" placeholder="e.g. Dr. Salman" required autocomplete="name">
+                  </div>
+                  <p class="rsvp-field-error" id="name-error" aria-live="polite"></p>
                 </div>
-                <p class="rsvp-field-error" id="name-error" aria-live="polite"></p>
-              </div>
 
-              <!-- Guest Mobile Number Field -->
-              <div class="rsvp-field-group">
-                <label for="rsvp-phone" class="rsvp-label">Mobile Number <span class="optional-tag">(Optional)</span></label>
-                <div class="rsvp-input-wrapper">
-                  <input type="tel" id="rsvp-phone" name="guestPhone" class="rsvp-input" placeholder="+91 98765 43210" autocomplete="tel">
+                <div class="rsvp-field-group">
+                  <label for="rsvp-phone" class="rsvp-label">Mobile <span class="optional-tag">(Optional)</span></label>
+                  <div class="rsvp-input-wrapper">
+                    <input type="tel" id="rsvp-phone" name="guestPhone" class="rsvp-input" placeholder="+91 98765 43210" autocomplete="tel">
+                  </div>
                 </div>
               </div>
 
               <!-- Guest Count Field (Only shown when "I'll Be There!" is selected) -->
               <div class="rsvp-field-group" id="guest-count-wrapper">
-                <div class="guest-count-header">
-                  <label class="rsvp-label" id="guest-count-label">Number of Guests Attending</label>
-                  <span class="counter-hint">Including yourself</span>
-                </div>
-                <div class="guest-counter" role="group" aria-labelledby="guest-count-label">
-                  <button type="button" class="counter-btn" id="counter-decrement" aria-label="Decrease guest count">−</button>
-                  <input type="number" id="guest-count" name="guestCount" class="counter-display" value="1" min="1" max="10" readonly aria-label="Number of guests">
-                  <button type="button" class="counter-btn" id="counter-increment" aria-label="Increase guest count">+</button>
+                <div class="guest-count-row">
+                  <div class="guest-count-info">
+                    <label class="rsvp-label" id="guest-count-label">Guests Attending</label>
+                    <span class="counter-hint">Including yourself</span>
+                  </div>
+                  <div class="guest-counter" role="group" aria-labelledby="guest-count-label">
+                    <button type="button" class="counter-btn" id="counter-decrement" aria-label="Decrease guest count">−</button>
+                    <input type="number" id="guest-count" name="guestCount" class="counter-display" value="1" min="1" max="10" readonly aria-label="Number of guests">
+                    <button type="button" class="counter-btn" id="counter-increment" aria-label="Increase guest count">+</button>
+                  </div>
                 </div>
               </div>
 
@@ -394,7 +397,7 @@
               <div class="rsvp-field-group">
                 <label for="rsvp-wishes" class="rsvp-label">Wishes or Blessings for the Couples</label>
                 <div class="rsvp-textarea-wrapper">
-                  <textarea id="rsvp-wishes" name="guestWishes" class="rsvp-textarea" rows="3" placeholder="Write a little wish, dua, or blessing for the couples..."></textarea>
+                  <textarea id="rsvp-wishes" name="guestWishes" class="rsvp-textarea" rows="2" placeholder="Write a little wish, dua, or blessing for the couples..."></textarea>
                 </div>
               </div>
 
