@@ -278,9 +278,8 @@ body.cover-locked #invitation-container {
 /* Names: Ashin & Alsafa — Romantic Wedding Calligraphy & Luxury Flourish */
 .opening-names {
   font-family: 'Great Vibes', 'Alex Brush', 'Pinyon Script', cursive;
-  font-size: 2.65rem;
-  font-weight: 600;
-  -webkit-text-stroke: 0.35px var(--color-burgundy-deep);
+  font-size: 2.55rem;
+  font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--color-burgundy-deep);
   text-transform: none;
@@ -290,7 +289,6 @@ body.cover-locked #invitation-container {
   justify-content: center;
   gap: 12px;
   line-height: 1.15;
-  text-shadow: 0 1px 3px rgba(62, 14, 25, 0.15);
   animation: namesEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
 }
 
@@ -875,9 +873,9 @@ body.cover-locked #invitation-container {
 /* Event Title */
 .event-title {
   font-family: var(--font-sans-tracked);
-  font-size: 1.18rem;
-  font-weight: 800;
-  letter-spacing: 0.35em;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
   color: var(--color-burgundy-deep);
   text-transform: uppercase;
   margin-bottom: 14px;
