@@ -630,6 +630,7 @@ async function dispatchClientEmailNotification(payload) {
         'Accept': 'application/json'
       },
       body: JSON.stringify({
+        _captcha: 'false',
         _subject: isAttending 
           ? `🎉 RSVP: ${payload.name} is attending (${guestCountText})`
           : `💌 RSVP: ${payload.name} sent blessings`,

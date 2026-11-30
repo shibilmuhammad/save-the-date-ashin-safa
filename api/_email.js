@@ -83,6 +83,7 @@ async function sendRsvpNotification(rsvp) {
       },
       body: JSON.stringify({
         _subject: subject,
+        _captcha: 'false',
         _template: 'table',
         'Couple': 'Dr Ashin & Dr Alsafa',
         'Guest Name': rsvp.name,
