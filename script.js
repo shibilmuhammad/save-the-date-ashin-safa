@@ -124,14 +124,16 @@ function initOpeningCover() {
     isCoverActive = false;
   }
 
-  // Trigger dissolve on click / tap anywhere on cover
+  // Trigger dissolve on click / tap anywhere on cover (ignore font tester tool)
   openingCover.addEventListener('click', (e) => {
+    if (e.target && (e.target.closest('#font-tester-dock') || e.target.closest('#font-tester-btn') || e.target.closest('#font-tester-modal'))) return;
     e.preventDefault();
     dissolveCover();
   });
 
   // Prevent any background scroll while cover or dissolve is active, and trigger dissolve
   window.addEventListener('wheel', (e) => {
+    if (e.target && (e.target.closest('#font-tester-dock') || e.target.closest('#font-tester-btn') || e.target.closest('#font-tester-modal'))) return;
     if (isCoverActive) {
       if (e.cancelable) e.preventDefault();
       dissolveCover();
@@ -141,12 +143,14 @@ function initOpeningCover() {
   // Prevent background scroll and trigger dissolve on touch swipe on mobile
   let touchStartY = 0;
   window.addEventListener('touchstart', (e) => {
+    if (e.target && (e.target.closest('#font-tester-dock') || e.target.closest('#font-tester-btn') || e.target.closest('#font-tester-modal'))) return;
     if (isCoverActive && e.touches && e.touches.length > 0) {
       touchStartY = e.touches[0].clientY;
     }
   }, { passive: true });
 
   window.addEventListener('touchmove', (e) => {
+    if (e.target && (e.target.closest('#font-tester-dock') || e.target.closest('#font-tester-btn') || e.target.closest('#font-tester-modal'))) return;
     if (isCoverActive) {
       if (e.cancelable) e.preventDefault();
       if (e.touches && e.touches.length > 0) {

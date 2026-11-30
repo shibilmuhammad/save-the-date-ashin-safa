@@ -1,13 +1,13 @@
 /**
- * Temporary Font Playground Tool
- * Can be safely removed after choosing the desired fonts.
+ * Temporary Font Playground Tool (Compact Bottom Dock)
+ * Easily removed after choosing fonts.
  */
-(function initFontTester() {
-  if (document.getElementById('font-tester-root')) return;
+(function initCompactFontTester() {
+  if (document.getElementById('font-tester-dock')) return;
 
   const FONTS = [
     // Handwriting & Signature Scripts
-    { name: 'Ephesis', category: 'handwriting', style: 'cursive', transform: 'none', size: '3.2rem', spacing: '0.02em' },
+    { name: 'Ephesis', category: 'handwriting', style: 'cursive', transform: 'none', size: '3.35rem', spacing: '0.02em' },
     { name: 'Birthstone Bounce', category: 'handwriting', style: 'cursive', transform: 'none', size: '3.4rem', spacing: '0.02em' },
     { name: 'Style Script', category: 'handwriting', style: 'cursive', transform: 'none', size: '3.1rem', spacing: '0.02em' },
     { name: 'Allura', category: 'handwriting', style: 'cursive', transform: 'none', size: '3.2rem', spacing: '0.02em' },
@@ -34,21 +34,21 @@
 
   const TARGETS = {
     page1: {
-      label: 'Page 1: Ashin & Alsafa',
+      label: '1. Opening',
       selector: '.opening-names',
-      scrollTarget: '#opening-screen',
+      scrollTarget: '#opening-cover',
       previewText: 'Ashin & Alsafa',
       activeFont: 'Ephesis'
     },
     page2: {
-      label: 'Page 2: Dr Ashin & Dr Alsafa',
+      label: '2. Story',
       selector: '.couple-name',
       scrollTarget: '#invitation-section',
       previewText: 'Dr Ashin & Dr Alsafa',
       activeFont: 'Cinzel'
     },
     page3: {
-      label: 'Page 3: Venue Name',
+      label: '3. Venue',
       selector: '.venue-name',
       scrollTarget: '#details-section',
       previewText: 'AL-AMAN CONVENTION CENTRE',
@@ -58,337 +58,417 @@
 
   let currentTargetKey = 'page1';
   let currentCategory = 'all';
+  let isMinimized = false;
 
-  // Inject UI Styles
+  // Clean old elements if any
+  const oldBtn = document.getElementById('font-tester-btn');
+  if (oldBtn) oldBtn.remove();
+  const oldModal = document.getElementById('font-tester-modal');
+  if (oldModal) oldModal.remove();
+
+  // Inject Styles
   const styleEl = document.createElement('style');
   styleEl.id = 'font-tester-styles';
   styleEl.textContent = `
-    #font-tester-btn {
+    #font-tester-launcher {
       position: fixed;
-      bottom: 24px;
-      left: 20px;
-      z-index: 99999;
+      bottom: 20px;
+      left: 18px;
+      z-index: 999999;
       background: linear-gradient(135deg, #4A0E1A, #7A2437);
       color: #FAF7F2;
       border: 1px solid rgba(212, 175, 55, 0.6);
-      padding: 10px 18px;
-      border-radius: 30px;
+      padding: 9px 16px;
+      border-radius: 26px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(74, 14, 26, 0.4), 0 0 12px rgba(212, 175, 55, 0.3);
-      display: flex;
+      box-shadow: 0 6px 20px rgba(74, 14, 26, 0.45);
+      display: none;
       align-items: center;
-      gap: 8px;
-      transition: all 0.25s ease;
+      gap: 6px;
+      transition: all 0.2s ease;
     }
-    #font-tester-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 12px 28px rgba(74, 14, 26, 0.5), 0 0 16px rgba(212, 175, 55, 0.5);
-    }
-    #font-tester-btn span.badge {
-      background: #B38E5A;
-      color: #FFF;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 10px;
-      text-transform: uppercase;
-      font-weight: 700;
+    #font-tester-launcher.is-visible {
+      display: flex;
     }
 
-    #font-tester-modal {
-      display: none;
+    #font-tester-dock {
       position: fixed;
-      bottom: 80px;
-      left: 20px;
-      width: calc(100vw - 40px);
-      max-width: 440px;
-      max-height: 75vh;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(179, 142, 90, 0.4);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      z-index: 100000;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1.5px solid rgba(179, 142, 90, 0.45);
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.22);
+      z-index: 1000000;
+      display: flex;
       flex-direction: column;
-      overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #333;
-      animation: ftSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    #font-tester-modal.is-open {
-      display: flex;
-    }
-    @keyframes ftSlideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+      box-sizing: border-box;
+      max-height: 235px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), max-height 0.25s ease;
     }
 
-    .ft-header {
-      padding: 14px 18px;
-      background: #FAF7F2;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+    #font-tester-dock.is-hidden {
+      display: none;
+    }
+
+    /* Minimized Compact Strip */
+    #font-tester-dock.is-minimized {
+      max-height: 52px;
+      overflow: hidden;
+    }
+    #font-tester-dock.is-minimized .ft-body {
+      display: none;
+    }
+
+    .ft-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 6px 12px;
+      background: #FAF7F2;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      border-radius: 20px 20px 0 0;
+      gap: 8px;
     }
-    .ft-title {
-      font-size: 15px;
+
+    .ft-tabs {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+    .ft-tab {
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 700;
-      color: #4A0E1A;
+      border: 1px solid transparent;
+      background: rgba(0,0,0,0.04);
+      color: #666;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .ft-tab.is-active {
+      background: #4A0E1A;
+      color: #FFF;
+      box-shadow: 0 2px 6px rgba(74, 14, 26, 0.25);
+    }
+
+    .ft-topbar-actions {
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .ft-close {
-      background: none;
+    .ft-icon-btn {
+      background: rgba(0,0,0,0.06);
       border: none;
-      font-size: 20px;
-      color: #777;
-      cursor: pointer;
-      padding: 0 6px;
-      line-height: 1;
-    }
-
-    .ft-target-tabs {
+      border-radius: 12px;
+      width: 28px;
+      height: 28px;
       display: flex;
-      background: #F3EFEA;
-      padding: 4px;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-      gap: 4px;
-    }
-    .ft-tab {
-      flex: 1;
-      padding: 8px 4px;
-      font-size: 12px;
-      font-weight: 600;
-      border: none;
-      background: none;
-      color: #666;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
-    }
-    .ft-tab.is-active {
-      background: #FFF;
-      color: #4A0E1A;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    .ft-filter-bar {
-      padding: 8px 14px;
-      display: flex;
-      gap: 6px;
-      background: #FFF;
-      border-bottom: 1px solid #EEE;
-    }
-    .ft-filter-btn {
-      padding: 4px 10px;
-      font-size: 11px;
-      border: 1px solid #DDD;
-      border-radius: 14px;
-      background: #FFF;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
       cursor: pointer;
       color: #555;
     }
-    .ft-filter-btn.is-active {
-      background: #4A0E1A;
-      color: #FFF;
-      border-color: #4A0E1A;
+    .ft-icon-btn:hover {
+      background: rgba(0,0,0,0.12);
+      color: #111;
     }
 
-    .ft-font-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px 14px;
+    .ft-body {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      padding: 6px 10px 8px;
+      gap: 6px;
+      overflow: hidden;
     }
-    .ft-font-card {
-      padding: 10px 14px;
-      background: #FAFAFA;
-      border: 1px solid #E5E5E5;
-      border-radius: 12px;
-      cursor: pointer;
+
+    .ft-subbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.18s ease;
+      gap: 8px;
     }
-    .ft-font-card:hover {
+    .ft-filter-group {
+      display: flex;
+      gap: 4px;
+    }
+    .ft-filter-chip {
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      border: 1px solid #DDD;
+      border-radius: 10px;
       background: #FFF;
+      color: #666;
+      cursor: pointer;
+    }
+    .ft-filter-chip.is-active {
+      background: #B38E5A;
+      color: #FFF;
       border-color: #B38E5A;
-      transform: translateX(3px);
     }
-    .ft-font-card.is-selected {
-      border-color: #4A0E1A;
-      background: #FFF7F5;
-      box-shadow: 0 2px 8px rgba(74, 14, 26, 0.12);
+
+    .ft-quick-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4A0E1A;
     }
-    .ft-font-info {
+    .ft-step-btn {
+      background: #F0ECE6;
+      border: 1px solid #D6CEBE;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #4A0E1A;
+    }
+    .ft-step-btn:hover {
+      background: #E4DCCF;
+    }
+
+    /* Horizontal Carousel */
+    .ft-carousel {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 8px;
+      padding: 4px 2px 6px;
+      overscroll-behavior: contain;
+      scroll-snap-type: x mandatory;
+    }
+    .ft-carousel::-webkit-scrollbar {
+      height: 4px;
+    }
+    .ft-carousel::-webkit-scrollbar-thumb {
+      background: rgba(179, 142, 90, 0.4);
+      border-radius: 4px;
+    }
+
+    .ft-card {
+      flex: 0 0 135px;
+      height: 68px;
+      padding: 6px 10px;
+      background: #FAF8F5;
+      border: 1.5px solid #E6DFD5;
+      border-radius: 12px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      flex: 1;
+      justify-content: center;
+      scroll-snap-align: start;
+      transition: all 0.15s ease;
+      box-sizing: border-box;
     }
-    .ft-font-name {
-      font-size: 12px;
+    .ft-card:hover {
+      border-color: #B38E5A;
+      background: #FFF;
+    }
+    .ft-card.is-active {
+      border-color: #4A0E1A;
+      background: #FFF5F2;
+      box-shadow: 0 2px 8px rgba(74, 14, 26, 0.15);
+      position: relative;
+    }
+    .ft-card-name {
+      font-size: 10px;
       font-weight: 700;
       color: #888;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .ft-font-preview {
-      font-size: 24px;
-      color: #4A0E1A;
-      line-height: 1.25;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .ft-check-mark {
+    .ft-card.is-active .ft-card-name {
       color: #4A0E1A;
-      font-weight: bold;
-      font-size: 18px;
-      display: none;
-      padding-left: 10px;
     }
-    .ft-font-card.is-selected .ft-check-mark {
-      display: inline-block;
-    }
-
-    .ft-footer {
-      padding: 12px 16px;
-      background: #FAF7F2;
-      border-top: 1px solid rgba(0,0,0,0.08);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .ft-current-summary {
+    .ft-card-sample {
+      font-size: 19px;
       color: #4A0E1A;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-    .ft-current-summary small {
-      display: block;
-      color: #888;
-      font-weight: 400;
-      font-size: 10px;
-    }
-    .ft-scroll-btn {
-      padding: 6px 12px;
-      background: #B38E5A;
-      color: #FFF;
-      border: none;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   `;
   document.head.appendChild(styleEl);
 
-  // Create Button
-  const btn = document.createElement('button');
-  btn.id = 'font-tester-btn';
-  btn.innerHTML = `🔤 Font Tester <span class="badge">Play</span>`;
-  btn.setAttribute('aria-label', 'Open Font Playground');
-  document.body.appendChild(btn);
+  // Create Launcher Button
+  const launcher = document.createElement('button');
+  launcher.id = 'font-tester-launcher';
+  launcher.innerHTML = `🔤 Font Tester`;
+  launcher.setAttribute('aria-label', 'Open Font Playground');
+  document.body.appendChild(launcher);
 
-  // Create Modal
-  const modal = document.createElement('div');
-  modal.id = 'font-tester-modal';
-  modal.innerHTML = `
-    <div class="ft-header">
-      <div class="ft-title">🔤 Live Font Playground</div>
-      <button class="ft-close" id="ft-close-btn" aria-label="Close">&times;</button>
-    </div>
-
-    <div class="ft-target-tabs">
-      <button class="ft-tab is-active" data-target="page1">1. Opening Names</button>
-      <button class="ft-tab" data-target="page2">2. Story Names</button>
-      <button class="ft-tab" data-target="page3">3. Venue</button>
-    </div>
-
-    <div class="ft-filter-bar">
-      <button class="ft-filter-btn is-active" data-filter="all">All (21)</button>
-      <button class="ft-filter-btn" data-filter="handwriting">Handwriting (14)</button>
-      <button class="ft-filter-btn" data-filter="serif">Luxury Serif (7)</button>
-    </div>
-
-    <div class="ft-font-list" id="ft-font-list"></div>
-
-    <div class="ft-footer">
-      <div class="ft-current-summary" id="ft-summary">
-        Active: <span id="ft-active-name">Ephesis</span>
-        <small>Click any font to preview instantly</small>
+  // Create Bottom Dock
+  const dock = document.createElement('div');
+  dock.id = 'font-tester-dock';
+  dock.innerHTML = `
+    <div class="ft-topbar">
+      <div class="ft-tabs">
+        <button class="ft-tab is-active" data-target="page1">1. Opening</button>
+        <button class="ft-tab" data-target="page2">2. Story</button>
+        <button class="ft-tab" data-target="page3">3. Venue</button>
       </div>
-      <button class="ft-scroll-btn" id="ft-scroll-btn">View On Page</button>
+      <div class="ft-topbar-actions">
+        <button class="ft-icon-btn" id="ft-minimize-btn" title="Minimize / Expand">&#9662;</button>
+        <button class="ft-icon-btn" id="ft-close-btn" title="Close Tester">&times;</button>
+      </div>
+    </div>
+
+    <div class="ft-body">
+      <div class="ft-subbar">
+        <div class="ft-filter-group">
+          <button class="ft-filter-chip is-active" data-filter="all">All</button>
+          <button class="ft-filter-chip" data-filter="handwriting">Handwriting</button>
+          <button class="ft-filter-chip" data-filter="serif">Serif</button>
+        </div>
+        <div class="ft-quick-stepper">
+          <button class="ft-step-btn" id="ft-prev-btn">&larr;</button>
+          <span id="ft-current-name">Ephesis</span>
+          <button class="ft-step-btn" id="ft-next-btn">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="ft-carousel" id="ft-carousel"></div>
     </div>
   `;
-  document.body.appendChild(modal);
+  document.body.appendChild(dock);
 
-  // Toggle Modal
-  btn.addEventListener('click', () => {
-    modal.classList.toggle('is-open');
-    if (modal.classList.contains('is-open')) {
-      renderFontList();
-    }
+  // Stop all touch and scroll propagation inside the dock so it NEVER affects the background page
+  ['touchstart', 'touchmove', 'touchend', 'wheel', 'scroll', 'click'].forEach(evt => {
+    dock.addEventListener(evt, (e) => {
+      e.stopPropagation();
+    }, { passive: evt === 'touchstart' || evt === 'touchmove' || evt === 'wheel' });
   });
 
-  modal.querySelector('#ft-close-btn').addEventListener('click', () => {
-    modal.classList.remove('is-open');
-  });
+  // Navigation Logic
+  function navigateToTarget(targetKey) {
+    currentTargetKey = targetKey;
+    const cover = document.getElementById('opening-cover');
 
-  // Target Tabs
-  modal.querySelectorAll('.ft-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      modal.querySelectorAll('.ft-tab').forEach(t => t.classList.remove('is-active'));
-      tab.classList.add('is-active');
-      currentTargetKey = tab.dataset.target;
-      renderFontList();
-      scrollToCurrentTarget();
-    });
-  });
-
-  // Category Filter
-  modal.querySelectorAll('.ft-filter-btn').forEach(fBtn => {
-    fBtn.addEventListener('click', () => {
-      modal.querySelectorAll('.ft-filter-btn').forEach(b => b.classList.remove('is-active'));
-      fBtn.classList.add('is-active');
-      currentCategory = fBtn.dataset.filter;
-      renderFontList();
-    });
-  });
-
-  // Scroll Button
-  modal.querySelector('#ft-scroll-btn').addEventListener('click', () => {
-    scrollToCurrentTarget();
-  });
-
-  function scrollToCurrentTarget() {
-    const targetConfig = TARGETS[currentTargetKey];
-    if (currentTargetKey === 'page1') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      // If cover is locked, unlock it so user can see section 2 or 3
-      if (document.body.classList.contains('cover-locked')) {
-        document.body.classList.remove('cover-locked');
-        document.documentElement.classList.remove('cover-locked');
+    if (targetKey === 'page1') {
+      if (cover) {
+        cover.style.display = 'flex';
+        cover.classList.remove('dissolving');
+        document.documentElement.classList.add('cover-locked');
+        document.body.classList.add('cover-locked');
       }
-      const el = document.querySelector(targetConfig.scrollTarget);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    } else {
+      if (cover) {
+        cover.style.display = 'none';
+        cover.classList.remove('dissolving');
+        document.documentElement.classList.remove('cover-locked');
+        document.body.classList.remove('cover-locked');
+      }
+
+      if (targetKey === 'page2') {
+        const invSec = document.getElementById('invitation-section');
+        if (invSec) {
+          invSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else if (targetKey === 'page3') {
+        const detSec = document.getElementById('details-section');
+        if (detSec) {
+          detSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
     }
   }
 
-  // Apply Font to target
+  // Target Tab Clicks
+  dock.querySelectorAll('.ft-tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      e.preventDefault();
+      dock.querySelectorAll('.ft-tab').forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      navigateToTarget(tab.dataset.target);
+      renderCards();
+    });
+  });
+
+  // Category Filter Clicks
+  dock.querySelectorAll('.ft-filter-chip').forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      dock.querySelectorAll('.ft-filter-chip').forEach(c => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      currentCategory = chip.dataset.filter;
+      renderCards();
+    });
+  });
+
+  // Minimize / Expand
+  const minBtn = dock.querySelector('#ft-minimize-btn');
+  minBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    isMinimized = !isMinimized;
+    if (isMinimized) {
+      dock.classList.add('is-minimized');
+      minBtn.innerHTML = '&#9652;';
+      minBtn.title = 'Expand';
+    } else {
+      dock.classList.remove('is-minimized');
+      minBtn.innerHTML = '&#9662;';
+      minBtn.title = 'Minimize';
+    }
+  });
+
+  // Close to Launcher
+  dock.querySelector('#ft-close-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    dock.classList.add('is-hidden');
+    launcher.classList.add('is-visible');
+  });
+
+  // Open from Launcher
+  launcher.addEventListener('click', (e) => {
+    e.preventDefault();
+    dock.classList.remove('is-hidden');
+    launcher.classList.remove('is-visible');
+    renderCards();
+  });
+
+  // Stepper Previous / Next
+  dock.querySelector('#ft-prev-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    stepFont(-1);
+  });
+  dock.querySelector('#ft-next-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    stepFont(1);
+  });
+
+  function stepFont(delta) {
+    const activeFonts = FONTS.filter(f => currentCategory === 'all' || f.category === currentCategory);
+    const targetConfig = TARGETS[currentTargetKey];
+    let idx = activeFonts.findIndex(f => f.name === targetConfig.activeFont);
+    if (idx === -1) idx = 0;
+    let nextIdx = (idx + delta + activeFonts.length) % activeFonts.length;
+    applyFont(activeFonts[nextIdx]);
+  }
+
+  // Apply Font
   function applyFont(fontObj) {
     const targetConfig = TARGETS[currentTargetKey];
     targetConfig.activeFont = fontObj.name;
@@ -415,49 +495,49 @@
       }
     });
 
-    const activeNameEl = modal.querySelector('#ft-active-name');
-    if (activeNameEl) activeNameEl.textContent = `${fontObj.name} (${targetConfig.label.split(':')[0]})`;
+    const nameDisplay = dock.querySelector('#ft-current-name');
+    if (nameDisplay) nameDisplay.textContent = fontObj.name;
 
-    renderFontList();
+    renderCards();
   }
 
-  // Render Font Cards
-  function renderFontList() {
-    const listEl = modal.querySelector('#ft-font-list');
-    listEl.innerHTML = '';
+  // Render Horizontal Cards
+  function renderCards() {
+    const carousel = dock.querySelector('#ft-carousel');
+    carousel.innerHTML = '';
 
     const targetConfig = TARGETS[currentTargetKey];
     const filteredFonts = FONTS.filter(f => currentCategory === 'all' || f.category === currentCategory);
 
     filteredFonts.forEach(fontObj => {
-      const isSelected = targetConfig.activeFont === fontObj.name;
+      const isActive = targetConfig.activeFont === fontObj.name;
       const card = document.createElement('div');
-      card.className = `ft-font-card ${isSelected ? 'is-selected' : ''}`;
-      
-      const sampleText = targetConfig.previewText;
-      const previewTransform = fontObj.transform;
+      card.className = `ft-card ${isActive ? 'is-active' : ''}`;
 
       card.innerHTML = `
-        <div class="ft-font-info">
-          <span class="ft-font-name">${fontObj.name} &bull; ${fontObj.category}</span>
-          <span class="ft-font-preview" style="font-family: '${fontObj.name}', ${fontObj.style}; text-transform: ${previewTransform};">
-            ${sampleText}
-          </span>
-        </div>
-        <div class="ft-check-mark">&#10003;</div>
+        <span class="ft-card-name">${fontObj.name}</span>
+        <span class="ft-card-sample" style="font-family: '${fontObj.name}', ${fontObj.style}; text-transform: ${fontObj.transform};">
+          ${targetConfig.previewText}
+        </span>
       `;
 
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
         applyFont(fontObj);
       });
 
-      listEl.appendChild(card);
+      carousel.appendChild(card);
+
+      if (isActive) {
+        setTimeout(() => {
+          card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }, 50);
+      }
     });
 
-    const activeNameEl = modal.querySelector('#ft-active-name');
-    if (activeNameEl) activeNameEl.textContent = `${targetConfig.activeFont}`;
+    const nameDisplay = dock.querySelector('#ft-current-name');
+    if (nameDisplay) nameDisplay.textContent = targetConfig.activeFont;
   }
 
-  // Initial list render
-  renderFontList();
+  renderCards();
 })();
