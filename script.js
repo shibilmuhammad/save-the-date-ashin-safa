@@ -614,6 +614,40 @@ function initCalendarAction() {
   });
 }
 
+/* Direct client email dispatcher (fallback when testing on file:// or offline) */
+async function dispatchClientEmailNotification(payload) {
+  try {
+    const isAttending = payload.attendance === 'attending';
+    const attendanceText = isAttending ? "I'll Be There! (Attending)" : "Sending My Love & Blessings";
+    const guestCountText = isAttending ? `${payload.guestCount} guest(s)` : '0 (Blessings only)';
+    const phoneText = payload.phone || 'Not provided';
+    const wishesText = payload.wishes || 'No message provided';
+
+    await fetch('https://formsubmit.co/ajax/shibilmuhammad6578@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: isAttending 
+          ? `🎉 RSVP: ${payload.name} is attending (${guestCountText})`
+          : `💌 RSVP: ${payload.name} sent blessings`,
+        _template: 'table',
+        'Couple': 'Dr Ashin & Dr Alsafa',
+        'Guest Name': payload.name,
+        'Attendance': attendanceText,
+        'Guest Count': guestCountText,
+        'Phone Number': phoneText,
+        'Wishes & Blessings': wishesText,
+        'Submitted At': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      })
+    });
+  } catch (e) {
+    console.warn('Client email fallback failed:', e);
+  }
+}
+
 /* ==========================================================================
    7. INTERACTIVE RSVP & GUEST WISHES EXPERIENCE
    ========================================================================== */
@@ -757,7 +791,11 @@ function initRSVPForm() {
       } catch (err) {}
 
     } catch (err) {
-      console.warn('Backend endpoint unreachable, saving to client cache:', err);
+      console.warn('Backend endpoint unreachable (local file or serverless offline), saving to client cache:', err);
+      
+      // Dispatch direct email fallback (works even on local file:// test)
+      dispatchClientEmailNotification(payload);
+
       // Fallback: save to client storage so the user experience is never blocked
       try {
         const offlineQueue = JSON.parse(localStorage.getItem('ashin_safa_rsvp_offline') || '[]');
