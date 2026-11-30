@@ -275,41 +275,48 @@ body.cover-locked #invitation-container {
   }
 }
 
-/* Names: ASHIN & ALSAFA — Italian Wedding Luxury Typography */
+/* Names: Ashin & Alsafa — Romantic Wedding Calligraphy & Luxury Flourish */
 .opening-names {
-  font-family: 'Italiana', 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.54rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  color: var(--color-slate-text);
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  font-family: 'Great Vibes', 'Alex Brush', 'Pinyon Script', cursive;
+  font-size: 2.55rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-burgundy-deep);
+  text-transform: none;
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 12px;
+  line-height: 1.15;
+  text-shadow: 0 2px 6px rgba(62, 14, 25, 0.08);
   animation: namesEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
 }
 
 .opening-name {
   display: inline-block;
+  white-space: nowrap;
 }
 
-.opening-name-space {
-  display: inline-block;
-  width: 24px;
+.opening-names-amp {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--color-gold-accent);
+  opacity: 0.9;
+  line-height: 1;
 }
 
 @keyframes namesEntrance {
   0% {
     opacity: 0;
-    transform: translateY(12px);
-    letter-spacing: 0.16em;
-    filter: blur(3px);
+    transform: translateY(12px) scale(0.95);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
-    letter-spacing: 0.28em;
+    transform: translateY(0) scale(1);
     filter: blur(0);
   }
 }
@@ -1652,9 +1659,13 @@ body.cover-locked #invitation-container {
   }
 
   .opening-names {
-    font-size: 1.25rem;
-    letter-spacing: 0.22em;
-    margin-bottom: 10px;
+    font-size: 2.15rem;
+    letter-spacing: 0.02em;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .opening-names-amp {
+    font-size: 1.4rem;
   }
 
   .opening-date {
@@ -1737,8 +1748,12 @@ body.cover-locked #invitation-container {
     height: 155px;
   }
   .opening-names {
-    font-size: 1.05rem;
-    letter-spacing: 0.16em;
+    font-size: 1.8rem;
+    letter-spacing: 0.01em;
+    gap: 8px;
+  }
+  .opening-names-amp {
+    font-size: 1.2rem;
   }
   .opening-date {
     font-size: 0.95rem;
