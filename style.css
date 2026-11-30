@@ -276,34 +276,34 @@ body.cover-locked #invitation-container {
   }
 }
 
-/* Names: Ashin & Alsafa — Luxury Royal Roman Wedding Typography */
+/* Names: Ashin & Alsafa — Chic Modern Signature Handwriting */
 .opening-names {
-  font-family: var(--font-serif-luxury);
-  font-size: 2.15rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-family: 'Ephesis', 'Birthstone Bounce', 'Style Script', cursive;
+  font-size: 3.35rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--color-burgundy-deep);
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  text-transform: none;
+  margin-bottom: 10px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
-  gap: 14px;
-  line-height: 1.2;
+  gap: 16px;
+  line-height: 1.15;
   animation: namesEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.45s backwards;
 }
 
 .opening-name {
   display: inline-block;
   white-space: nowrap;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.01em;
 }
 
 .opening-names-amp {
-  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-family: 'Ephesis', 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 1.85rem;
-  font-weight: 500;
+  font-size: 2.25rem;
+  font-weight: 400;
   color: var(--color-gold-accent);
   opacity: 0.95;
   line-height: 1;
@@ -1630,13 +1630,13 @@ body.cover-locked #invitation-container {
   }
 
   .opening-names {
-    font-size: 1.85rem;
-    letter-spacing: 0.14em;
-    gap: 10px;
+    font-size: 2.75rem;
+    letter-spacing: 0.02em;
+    gap: 12px;
     margin-bottom: 8px;
   }
   .opening-names-amp {
-    font-size: 1.5rem;
+    font-size: 1.85rem;
   }
 
   .opening-date {
@@ -1729,12 +1729,12 @@ body.cover-locked #invitation-container {
     height: 155px;
   }
   .opening-names {
-    font-size: 1.55rem;
-    letter-spacing: 0.1em;
-    gap: 8px;
+    font-size: 2.3rem;
+    letter-spacing: 0.01em;
+    gap: 10px;
   }
   .opening-names-amp {
-    font-size: 1.25rem;
+    font-size: 1.55rem;
   }
   .opening-date {
     font-size: 0.95rem;
