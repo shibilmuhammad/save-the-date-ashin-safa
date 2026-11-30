@@ -857,11 +857,15 @@ body.cover-locked #invitation-container {
 .section-details {
   background: url('images/floral_stationery_bg.jpg') center top / cover no-repeat;
   padding-top: 85px;
-  padding-bottom: 85px;
+  padding-bottom: 75px;
+}
+
+.details-content {
+  gap: 0;
 }
 
 .details-top-ornament {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .details-top-ornament .floral-flourish {
@@ -878,12 +882,12 @@ body.cover-locked #invitation-container {
   letter-spacing: 0.3em;
   color: var(--color-burgundy-deep);
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 /* Schedule */
 .event-schedule {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .event-date {
@@ -906,7 +910,7 @@ body.cover-locked #invitation-container {
 
 /* Venue Block */
 .venue-block {
-  margin: 12px 0 24px;
+  margin: 0 0 20px;
 }
 
 .venue-label {
@@ -939,137 +943,68 @@ body.cover-locked #invitation-container {
   margin-top: 6px;
 }
 
-/* Location Card Container */
-.location-card {
-  width: 100%;
-  max-width: 370px;
-  background: rgba(252, 248, 243, 0.94);
-  border: 1px solid rgba(62, 14, 25, 0.18);
-  border-radius: 9999px;
-  padding: 8px 10px 8px 18px;
+/* Ceremony Details Actions (View Location & Add to Calendar) */
+.details-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  box-shadow: 
-    0 4px 16px rgba(42, 8, 16, 0.05),
-    0 1px 3px rgba(42, 8, 16, 0.03);
-  margin-bottom: 22px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.location-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 8px 24px rgba(42, 8, 16, 0.1),
-    0 2px 6px rgba(42, 8, 16, 0.05);
-}
-
-.location-card-content {
-  display: flex;
-  align-items: center;
+  justify-content: center;
   gap: 12px;
-  text-align: left;
+  margin: 18px auto 26px;
+  flex-wrap: wrap;
+  width: 100%;
 }
 
-.location-pin-wrapper {
-  color: var(--color-burgundy-primary);
-  display: flex;
-  align-items: center;
-}
-
-.location-pin-icon {
-  width: 22px;
-  height: 22px;
-}
-
-.location-text-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.location-venue-title {
-  font-family: var(--font-serif-display);
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--color-burgundy-deep);
-  line-height: 1.2;
-}
-
-.location-venue-address {
-  font-family: var(--font-sans-clean);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--color-burgundy-deep);
-  margin-top: 2px;
-}
-
-/* VIEW LOCATION Button */
-.btn-view-location {
+.btn-details-action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background-color: var(--color-burgundy-primary);
-  color: #FFFFFF;
-  text-decoration: none;
-  font-family: var(--font-sans-tracked);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  gap: 7px;
   padding: 10px 18px;
   border-radius: 9999px;
-  box-shadow: 0 4px 12px rgba(62, 14, 25, 0.25);
-  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  font-family: var(--font-sans-tracked);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
-.btn-view-location:hover {
-  background-color: var(--color-burgundy-accent);
-  box-shadow: 0 6px 18px rgba(62, 14, 25, 0.35);
+.btn-details-action .action-btn-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* View Location Action */
+.btn-details-action.btn-view-location {
+  background: var(--color-burgundy-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--color-burgundy-primary);
+  box-shadow: 0 4px 14px rgba(62, 14, 25, 0.2);
+}
+
+.btn-details-action.btn-view-location:hover {
+  background: var(--color-burgundy-accent);
+  box-shadow: 0 6px 18px rgba(62, 14, 25, 0.3);
   transform: translateY(-1px);
 }
 
-.btn-arrow-icon {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.25s ease;
-}
-
-.btn-view-location:hover .btn-arrow-icon {
-  transform: translateX(2px);
-}
-
-/* Add to Calendar Button */
-.calendar-action-wrapper {
-  margin-bottom: 22px;
-}
-
-.btn-calendar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
+/* Add to Calendar Action */
+.btn-details-action.btn-calendar {
+  background: rgba(255, 255, 255, 0.9);
   color: var(--color-burgundy-deep);
-  border: 1.5px solid rgba(62, 14, 25, 0.35);
-  padding: 8px 16px;
-  border-radius: 9999px;
-  font-family: var(--font-sans-tracked);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  border: 1px solid rgba(62, 14, 25, 0.25);
+  box-shadow: 0 2px 8px rgba(62, 14, 25, 0.06);
 }
 
-.btn-calendar:hover {
+.btn-details-action.btn-calendar:hover {
+  background: #FFFFFF;
+  border-color: var(--color-burgundy-primary);
   color: var(--color-burgundy-primary);
-  border-color: var(--color-burgundy-accent);
-  background: rgba(62, 14, 25, 0.04);
-}
-
-.calendar-icon {
-  width: 15px;
-  height: 15px;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(62, 14, 25, 0.12);
 }
 
 /* Nikah Ceremony Footer Signature */
@@ -1714,17 +1649,14 @@ body.cover-locked #invitation-container {
     white-space: nowrap;
   }
 
-  .location-card {
-    padding: 8px 8px 8px 14px;
+  .details-actions {
+    gap: 8px;
+    margin: 14px auto 22px;
   }
 
-  .location-venue-title {
-    font-size: 1.08rem;
-  }
-
-  .btn-view-location {
-    padding: 9px 14px;
-    font-size: 0.7rem;
+  .btn-details-action {
+    padding: 8px 14px;
+    font-size: 0.68rem;
   }
 
   .rsvp-heading {
@@ -1780,14 +1712,14 @@ body.cover-locked #invitation-container {
   .blessing-text {
     font-size: 1.55rem;
   }
-  .location-card {
+  .details-actions {
     flex-direction: column;
-    gap: 10px;
-    border-radius: 18px;
-    padding: 14px;
-    text-align: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 220px;
   }
-  .location-card-content {
+  .btn-details-action {
+    width: 100%;
     justify-content: center;
   }
   .rsvp-heading {
