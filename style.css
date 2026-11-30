@@ -179,6 +179,7 @@ body.cover-locked #invitation-container {
   height: auto;
   display: block;
   object-fit: contain;
+  border-radius: 6px;
 }
 
 @keyframes logoEntrance {
