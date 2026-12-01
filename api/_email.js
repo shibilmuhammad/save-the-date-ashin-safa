@@ -50,6 +50,15 @@ async function sendRsvpNotification(rsvp) {
           from: fromEmail,
           to: recipients,
           subject: subject,
+          text: [
+            `Dr Ashin & Dr Alsafa Wedding - New RSVP`,
+            `Guest: ${rsvp.name}`,
+            `Status: ${attendanceText}`,
+            `Guests Count: ${guestCountText}`,
+            `Mobile: ${phoneText}`,
+            `Wishes & Blessings: ${wishesText}`,
+            `Time: ${dateFormatted}`
+          ].join('\n'),
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; background: #FAF7F2; padding: 24px; border-radius: 12px; border: 1px solid #DFCA9B;">
               <div style="text-align: center; margin-bottom: 20px;">
