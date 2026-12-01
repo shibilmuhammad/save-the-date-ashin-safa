@@ -8,6 +8,14 @@
  */
 
 const NOTIFICATION_EMAIL = process.env.RSVP_NOTIFICATION_EMAIL || 'shibilmuhammad6578@gmail.com';
+const DEFAULT_RESEND_FROM = 'Dr Ashin & Dr Alsafa <rsvp@mail.invitegram.in>';
+
+function parseRecipients(raw) {
+  return String(raw || '')
+    .split(',')
+    .map((email) => email.trim())
+    .filter(Boolean);
+}
 
 async function sendRsvpNotification(rsvp) {
   const isAttending = rsvp.attendance === 'attending';
@@ -25,10 +33,12 @@ async function sendRsvpNotification(rsvp) {
     ? `🎉 RSVP: ${rsvp.name} is attending (${guestCountText})`
     : `💌 RSVP: ${rsvp.name} sent blessings`;
 
+  const recipients = parseRecipients(NOTIFICATION_EMAIL);
+
   // Provider 1: Resend (if RESEND_API_KEY is available)
   if (process.env.RESEND_API_KEY) {
     try {
-      const fromEmail = process.env.RESEND_FROM || 'onboarding@resend.dev';
+      const fromEmail = process.env.RESEND_FROM || DEFAULT_RESEND_FROM;
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -37,7 +47,7 @@ async function sendRsvpNotification(rsvp) {
         },
         body: JSON.stringify({
           from: fromEmail,
-          to: [NOTIFICATION_EMAIL],
+          to: recipients,
           subject: subject,
           html: `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; background: #FAF7F2; padding: 24px; border-radius: 12px; border: 1px solid #DFCA9B;">
@@ -66,6 +76,8 @@ async function sendRsvpNotification(rsvp) {
       if (res.ok) {
         return { sent: true, provider: 'resend' };
       }
+      const errBody = await res.text().catch(() => '');
+      console.warn(`Resend API error (${res.status}):`, errBody);
     } catch (err) {
       console.warn('Resend email error:', err.message);
     }
@@ -73,7 +85,8 @@ async function sendRsvpNotification(rsvp) {
 
   // Provider 2: FormSubmit Relay (Zero-setup fallback directly to email)
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(NOTIFICATION_EMAIL)}`, {
+    const primaryRecipient = recipients[0] || NOTIFICATION_EMAIL;
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(primaryRecipient)}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
