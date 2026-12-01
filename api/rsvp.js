@@ -56,7 +56,10 @@ module.exports = async (req, res) => {
         : "Thank you for your love and blessings. They'll mean so much to the couples.",
       storage: result.storedIn,
       weddingSlug: WEDDING_SLUG,
-      notified: emailStatus?.sent || false
+      notified: emailStatus?.sent || false,
+      emailProvider: emailStatus?.provider || null,
+      ...(emailStatus?.resendError ? { fallbackReason: emailStatus.resendError } : {}),
+      ...(!emailStatus?.sent && emailStatus?.error ? { emailError: emailStatus.error } : {})
     });
 
   } catch (error) {

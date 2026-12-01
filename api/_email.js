@@ -34,11 +34,12 @@ async function sendRsvpNotification(rsvp) {
     : `💌 RSVP: ${rsvp.name} sent blessings`;
 
   const recipients = parseRecipients(NOTIFICATION_EMAIL);
+  let resendError = null;
 
   // Provider 1: Resend (if RESEND_API_KEY is available)
   if (process.env.RESEND_API_KEY) {
     try {
-      const fromEmail = process.env.RESEND_FROM || DEFAULT_RESEND_FROM;
+      const fromEmail = (process.env.RESEND_FROM || DEFAULT_RESEND_FROM).trim();
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -74,13 +75,18 @@ async function sendRsvpNotification(rsvp) {
       });
 
       if (res.ok) {
-        return { sent: true, provider: 'resend' };
+        const resData = await res.json().catch(() => ({}));
+        return { sent: true, provider: 'resend', id: resData.id || null };
       }
       const errBody = await res.text().catch(() => '');
+      resendError = `HTTP ${res.status}: ${errBody}`;
       console.warn(`Resend API error (${res.status}):`, errBody);
     } catch (err) {
+      resendError = err.message;
       console.warn('Resend email error:', err.message);
     }
+  } else {
+    resendError = 'RESEND_API_KEY missing in environment';
   }
 
   // Provider 2: FormSubmit Relay (Zero-setup fallback directly to email)
@@ -108,11 +114,18 @@ async function sendRsvpNotification(rsvp) {
       })
     });
 
-    const data = await res.json();
-    return { sent: true, provider: 'formsubmit', details: data };
+    const data = await res.json().catch(() => ({}));
+    const accepted = res.ok && (data.success === true || data.success === 'true');
+    return {
+      sent: accepted,
+      provider: 'formsubmit',
+      details: data,
+      resendError,
+      error: accepted ? null : (data.message || `FormSubmit HTTP ${res.status}`)
+    };
   } catch (err) {
     console.error('FormSubmit email error:', err);
-    return { sent: false, error: err.message };
+    return { sent: false, provider: 'formsubmit', error: err.message, resendError };
   }
 }
 
