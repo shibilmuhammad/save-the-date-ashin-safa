@@ -32,9 +32,18 @@ function getSupabaseConfig() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
   if (url && key) {
-    return { url: url.replace(/\/$/, ''), key };
+    return { url: url.trim().replace(/\/$/, ''), key: key.trim() };
   }
   return null;
+}
+
+function buildSupabaseHeaders(key, extra = {}) {
+  const headers = { apikey: key, ...extra };
+  // Modern sb_secret_ / sb_publishable_ keys are not JWTs and must only use the apikey header
+  if (!String(key).startsWith('sb_')) {
+    headers['Authorization'] = `Bearer ${key}`;
+  }
+  return headers;
 }
 
 function readLocalStore() {
@@ -86,12 +95,10 @@ async function saveRSVP(record) {
     try {
       const res = await fetch(`${supabase.url}/rest/v1/rsvps`, {
         method: 'POST',
-        headers: {
-          'apikey': supabase.key,
-          'Authorization': `Bearer ${supabase.key}`,
+        headers: buildSupabaseHeaders(supabase.key, {
           'Content-Type': 'application/json',
           'Prefer': 'return=representation'
-        },
+        }),
         body: JSON.stringify(item)
       });
 
@@ -130,11 +137,9 @@ async function getRSVPs() {
       const res = await fetch(
         `${supabase.url}/rest/v1/rsvps?wedding_slug=eq.${WEDDING_SLUG}&order=created_at.desc`,
         {
-          headers: {
-            'apikey': supabase.key,
-            'Authorization': `Bearer ${supabase.key}`,
+          headers: buildSupabaseHeaders(supabase.key, {
             'Accept': 'application/json'
-          }
+          })
         }
       );
 
