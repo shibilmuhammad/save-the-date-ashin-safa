@@ -55,6 +55,7 @@ module.exports = async (req, res) => {
         ? "Wonderful! We can't wait to celebrate with you." 
         : "Thank you for your love and blessings. They'll mean so much to the couples.",
       storage: result.storedIn,
+      ...(result.storageError ? { storageError: result.storageError } : {}),
       weddingSlug: WEDDING_SLUG,
       notified: emailStatus?.sent || false,
       emailProvider: emailStatus?.provider || null,

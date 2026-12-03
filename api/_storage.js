@@ -80,6 +80,7 @@ function writeLocalStore(records) {
 async function saveRSVP(record) {
   const supabase = getSupabaseConfig();
   let supabaseSuccess = false;
+  let storageError = null;
 
   const item = {
     wedding_slug: WEDDING_SLUG,
@@ -106,11 +107,15 @@ async function saveRSVP(record) {
         supabaseSuccess = true;
       } else {
         const text = await res.text();
+        storageError = `HTTP ${res.status}: ${text}`;
         console.warn('Supabase insert warning:', res.status, text);
       }
     } catch (err) {
+      storageError = err.message;
       console.warn('Supabase fetch error:', err.message);
     }
+  } else {
+    storageError = `Missing env: ${!process.env.SUPABASE_URL ? 'SUPABASE_URL ' : ''}${!(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY) ? 'SUPABASE_KEY' : ''}`.trim();
   }
 
   // Always keep local/tmp cache in sync
@@ -125,6 +130,7 @@ async function saveRSVP(record) {
   return {
     success: true,
     storedIn: supabaseSuccess ? 'supabase' : 'local_store',
+    storageError,
     record: entryWithId
   };
 }
