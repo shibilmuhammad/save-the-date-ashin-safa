@@ -1501,6 +1501,177 @@ body.cover-locked #invitation-container {
 }
 
 /* ==========================================================================
+   GUEST WISHES TESTIMONIAL WALL
+   ========================================================================== */
+.wishes-showcase {
+  width: 100%;
+  max-width: 380px;
+  margin: 14px auto 12px;
+  text-align: center;
+  animation: rsvpFadeIn 0.55s ease-out;
+}
+
+.wishes-header {
+  margin-bottom: 10px;
+}
+
+.wishes-eyebrow {
+  display: block;
+  font-family: var(--font-sans-tracked);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold-accent);
+  margin-bottom: 3px;
+}
+
+.wishes-title {
+  font-family: 'Italiana', var(--font-serif-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-burgundy-deep);
+  letter-spacing: 0.03em;
+}
+
+.wishes-carousel-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.wishes-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wishes-track::-webkit-scrollbar {
+  display: none;
+}
+
+.wish-card {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(179, 142, 90, 0.34);
+  border-radius: 16px;
+  padding: 16px 18px 14px;
+  box-shadow:
+    0 6px 20px rgba(42, 8, 16, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.02);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.wish-quote-mark {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  line-height: 0.7;
+  color: var(--color-gold-accent);
+  opacity: 0.75;
+  margin-bottom: 4px;
+  user-select: none;
+}
+
+.wish-text {
+  font-family: var(--font-serif-body);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: var(--color-burgundy-deep);
+  margin: 0 auto 12px;
+  word-break: break-word;
+}
+
+.wish-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(179, 142, 90, 0.22);
+}
+
+.wish-author {
+  font-family: var(--font-sans-tracked);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-burgundy-primary);
+  text-align: left;
+}
+
+.wish-badge {
+  font-family: var(--font-sans-tracked);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.wish-badge.is-attending {
+  background: rgba(107, 29, 47, 0.08);
+  color: var(--color-burgundy-primary);
+}
+
+.wish-badge.is-blessings {
+  background: rgba(179, 142, 90, 0.16);
+  color: #7D5E32;
+}
+
+.wishes-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.wishes-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(62, 14, 25, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-burgundy-deep);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.wishes-nav-btn:hover {
+  border-color: var(--color-burgundy-primary);
+  background: var(--color-burgundy-primary);
+  color: #fff;
+}
+
+.wishes-counter {
+  font-family: var(--font-sans-tracked);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-burgundy-muted);
+}
+
+/* ==========================================================================
    FLOATING MUSIC PLAYER CONTROL
    ========================================================================== */
 .music-control-wrapper {

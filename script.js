@@ -4,6 +4,7 @@
  */
 
 let triggerPetalShower = () => {};
+let addPublicWish = () => {};
 
 document.addEventListener('DOMContentLoaded', () => {
   // Enforce manual scroll restoration so page always starts at top
@@ -21,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initCalendarAction();
   initRSVPForm();
+  initWishesShowcase();
 });
 
 /* ==========================================================================
@@ -786,6 +788,14 @@ function initRSVPForm() {
       }
 
       // Success Display
+      if (guestWishes) {
+        addPublicWish({
+          name: guestName,
+          wishes: guestWishes,
+          attendance: selectedAttendance,
+          created_at: payload.timestamp
+        });
+      }
       showSuccessState(selectedAttendance, guestName);
       try {
         localStorage.setItem('ashin_safa_rsvp_submitted', JSON.stringify({
@@ -800,6 +810,15 @@ function initRSVPForm() {
       
       // Dispatch direct email fallback (works even on local file:// test)
       dispatchClientEmailNotification(payload);
+
+      if (guestWishes) {
+        addPublicWish({
+          name: guestName,
+          wishes: guestWishes,
+          attendance: selectedAttendance,
+          created_at: payload.timestamp
+        });
+      }
 
       // Fallback: save to client storage so the user experience is never blocked
       try {
@@ -861,4 +880,163 @@ function initRSVPForm() {
       form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }
+}
+
+/* ==========================================================================
+   8. GUEST WISHES TESTIMONIAL WALL
+   ========================================================================== */
+function initWishesShowcase() {
+  const showcase = document.getElementById('wishes-showcase');
+  const track = document.getElementById('wishes-track');
+  const controls = document.getElementById('wishes-controls');
+  const prevBtn = document.getElementById('wishes-prev');
+  const nextBtn = document.getElementById('wishes-next');
+  const counterEl = document.getElementById('wishes-counter');
+  if (!showcase || !track) return;
+
+  const STORAGE_KEY = 'ashin_safa_public_wishes';
+  let currentWishes = [];
+
+  function readLocalWishes() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveLocalWishes(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+    } catch (e) {}
+  }
+
+  function mergeAndDedupe(primary, secondary) {
+    const seen = new Set();
+    const merged = [];
+    [...primary, ...secondary].forEach((item) => {
+      const name = String(item?.name || '').trim();
+      const wishes = String(item?.wishes || '').trim();
+      if (!name || !wishes) return;
+      const key = `${name.toLowerCase()}|${wishes.toLowerCase()}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      merged.push({
+        name,
+        wishes,
+        attendance: item.attendance === 'blessings' ? 'blessings' : 'attending',
+        created_at: item.created_at || null
+      });
+    });
+    return merged.slice(0, 30);
+  }
+
+  function updateCounter() {
+    if (!counterEl || currentWishes.length === 0) return;
+    const stride = (track.clientWidth || 1) + 10;
+    const activeIndex = Math.max(0, Math.min(currentWishes.length - 1, Math.round(track.scrollLeft / stride)));
+    counterEl.textContent = `${activeIndex + 1} / ${currentWishes.length}`;
+  }
+
+  function renderWishes(list) {
+    currentWishes = list;
+    track.innerHTML = '';
+
+    if (currentWishes.length === 0) {
+      showcase.style.display = 'none';
+      if (controls) controls.style.display = 'none';
+      return;
+    }
+
+    showcase.style.display = 'block';
+    currentWishes.forEach((entry) => {
+      const card = document.createElement('article');
+      card.className = 'wish-card';
+
+      const quoteMark = document.createElement('div');
+      quoteMark.className = 'wish-quote-mark';
+      quoteMark.setAttribute('aria-hidden', 'true');
+      quoteMark.textContent = '“';
+
+      const quoteText = document.createElement('p');
+      quoteText.className = 'wish-text';
+      quoteText.textContent = entry.wishes;
+
+      const footer = document.createElement('div');
+      footer.className = 'wish-footer';
+
+      const author = document.createElement('span');
+      author.className = 'wish-author';
+      author.textContent = `— ${entry.name}`;
+
+      const badge = document.createElement('span');
+      const isBlessings = entry.attendance === 'blessings';
+      badge.className = `wish-badge ${isBlessings ? 'is-blessings' : 'is-attending'}`;
+      badge.textContent = isBlessings ? 'Sending Blessings' : 'Attending';
+
+      footer.appendChild(author);
+      footer.appendChild(badge);
+      card.appendChild(quoteMark);
+      card.appendChild(quoteText);
+      card.appendChild(footer);
+      track.appendChild(card);
+    });
+
+    if (controls) {
+      controls.style.display = currentWishes.length > 1 ? 'flex' : 'none';
+    }
+    track.scrollLeft = 0;
+    updateCounter();
+  }
+
+  addPublicWish = (entry) => {
+    const updated = mergeAndDedupe([entry], currentWishes);
+    saveLocalWishes(mergeAndDedupe([entry], readLocalWishes()));
+    renderWishes(updated);
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const step = track.clientWidth + 10;
+      if (track.scrollLeft <= 5) {
+        track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const step = track.clientWidth + 10;
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 5) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    });
+  }
+
+  let scrollTimer = null;
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(updateCounter, 60);
+  }, { passive: true });
+
+  // Render any cached wishes immediately, then sync from backend
+  const cached = mergeAndDedupe(readLocalWishes(), []);
+  if (cached.length > 0) {
+    renderWishes(cached);
+  }
+
+  fetch('/api/wishes', { headers: { 'Accept': 'application/json' } })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && data.success && Array.isArray(data.wishes)) {
+        const merged = mergeAndDedupe(data.wishes, readLocalWishes());
+        renderWishes(merged);
+      }
+    })
+    .catch(() => {});
 }
