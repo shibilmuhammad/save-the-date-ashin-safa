@@ -20,6 +20,12 @@ CREATE INDEX IF NOT EXISTS idx_rsvps_wedding_slug ON public.rsvps(wedding_slug);
 -- Enable Row Level Security
 ALTER TABLE public.rsvps ENABLE ROW LEVEL SECURITY;
 
+-- Table & Sequence Privileges (Required for Supabase API keys)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.rsvps TO service_role;
+GRANT INSERT ON TABLE public.rsvps TO anon, authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
+
 -- Allow public anonymous submissions (INSERT only)
 CREATE POLICY "Allow anonymous RSVP submission" 
   ON public.rsvps 
